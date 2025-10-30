@@ -1,0 +1,2199 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- UPDATED: Title changed -->
+    <title>namechangeads - Book Newspaper Ads Online</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Load Ionicons -->
+    <script type="module" src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
+    <!-- Set Inter as the default font -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                },
+            },
+        }
+    </script>
+    <style>
+        :root{
+            --brand-1: #4F46E5;
+            --brand-2: #7C3AED;
+            --accent: #06b6d4;
+        }
+
+        /* Layout + Utilities */
+        .mobile-menu{display:none}
+        /* UPDATED: Simplified nav link hover */
+        .nav-link{
+            position:relative;
+            transition: color 0.3s ease;
+        }
+        .nav-link:hover {
+            color: var(--brand-1);
+        }
+        .nav-link.active {
+            color: var(--brand-1);
+            font-weight: 600;
+        }
+        /* REMOVED: .nav-link::after */
+
+        /* Hero background animation */
+        .hero-wrap{position:relative;overflow:hidden}
+        .bg-animated{background:linear-gradient(120deg, rgba(79,70,229,0.12) 0%, rgba(124,58,237,0.08) 40%, rgba(6,182,212,0.06) 100%);}
+        @keyframes gradientShift{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+        .gradient-move{background:linear-gradient(270deg,var(--brand-1),var(--brand-2),#06b6d4);background-size:600% 600%;animation:gradientShift 8s ease infinite}
+
+        /* Floating blobs */
+        .blob{position:absolute;filter:blur(48px);opacity:.6;mix-blend-mode:screen; will-change: transform;}
+        @keyframes float{0%{transform:translateY(0) translateX(0)}50%{transform:translateY(-20px) translateX(10px)}100%{transform:translateY(0) translateX(0)}}
+        @keyframes float-fast{0%{transform:translateY(0) translateX(0)}50%{transform:translateY(15px) translateX(-10px)}100%{transform:translateY(0) translateX(0)}}
+
+
+        /* Reveal on scroll */
+        .reveal{opacity:0;transform:translateY(20px) scale(.995);transition:opacity .7s cubic-bezier(.2,.9,.2,1),transform .7s cubic-bezier(.2,.9,.2,1)}
+        .reveal.in-view{opacity:1;transform:none}
+
+        /* Card hover effect */
+        .feature-card{background:#fff;border-radius:16px;box-shadow:0 6px 20px rgba(2,6,23,0.07);transition:transform .35s ease,box-shadow .35s ease}
+        .feature-card:hover{transform:translateY(-10px) scale(1.02);box-shadow:0 18px 40px rgba(2,6,23,0.12)}
+
+        /* Buttons */
+        .btn-glow{background:linear-gradient(90deg,var(--brand-1),var(--brand-2));color:#fff;padding:.9rem 1.6rem;border-radius:.75rem;font-weight:600;box-shadow:0 8px 30px rgba(79,70,229,0.18);transition:all .3s ease}
+        .btn-glow:hover{transform:translateY(-4px) scale(1.02);box-shadow:0 22px 50px rgba(79,70,229,0.3)}
+        .btn-outline{background:rgba(255,255,255,0.1); backdrop-filter: blur(10px); border:2px solid rgba(79,70,229,0.12);padding:.75rem 1.2rem;border-radius:.75rem;color:var(--brand-1);font-weight:600; transition: all .3s ease;}
+        .btn-outline:hover{background:rgba(79, 70, 229, 0.05); border-color: rgba(79, 70, 229, 0.2); transform: translateY(-4px) scale(1.02);}
+
+        /* FAQ accordion tweaks */
+        .faq-answer{max-height:0;overflow:hidden;transition:max-height .45s ease}
+        .faq-answer.open{max-height:720px}
+        .faq-question svg{transition:transform .3s}
+        .faq-question.open svg{transform:rotate(180deg)}
+
+        /* subtle text gradient for hero title */
+        .text-gradient{background:linear-gradient(90deg,var(--brand-1),var(--brand-2));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+
+        /* REMOVED: small responsive fixes */
+        
+        /* ADDED: Trust Signals Section background */
+        .trust-section{background:linear-gradient(110deg,var(--brand-1),var(--brand-2) 70%,var(--accent))}
+    
+    /* Steps / Timeline */
+    .steps-wrap{position:relative}
+    .step-badge{width:56px;height:56px;border-radius:9999px;display:inline-grid;place-items:center;color:#fff;font-weight:700}
+    .step-card{position:relative;z-index:10}
+    .step-title{font-weight:700}
+    .step-desc{color:#4b5563}
+    /* Location picker styles */
+    .location-picker{margin-top:1rem}
+    .loc-search{width:100%;padding:.65rem .9rem;border-radius:.75rem;border:1px solid #e6e9ef;background:#fff;box-shadow:inset 0 1px 2px rgba(2,6,23,0.02)}
+    /* State tiles grid (only states visible initially) */
+    .states-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem;margin-top:1rem}
+    @media(min-width:768px){.states-grid{grid-template-columns:repeat(3,1fr)}}
+    @media(min-width:1024px){.states-grid{grid-template-columns:repeat(4,1fr)}}
+    .state-tile{background:linear-gradient(180deg,#fff,#fbfbff);border-radius:12px;padding:18px;border:1px solid #eef2f7;box-shadow:0 10px 30px rgba(13,20,34,0.04);display:flex;flex-direction:column;align-items:flex-start;gap:.5rem;cursor:pointer;transition:transform .18s,box-shadow .18s}
+    .state-tile:hover{transform:translateY(-6px);box-shadow:0 20px 50px rgba(13,20,34,0.08)}
+    .state-name{font-weight:700;color:var(--brand-1);font-size:1rem}
+    .state-count{font-size:.85rem;color:#6b7280}
+
+    /* City panel shown when a state is selected */
+    .city-panel{margin-top:1rem;background:#fff;border-radius:12px;padding:16px;border:1px solid #eef2f7;box-shadow:0 12px 32px rgba(2,6,23,0.06)}
+    .city-panel.hidden{display:none}
+    .city-panel-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+    .city-panel-title{font-weight:800;font-size:1.05rem}
+    .city-grid{display:flex;flex-wrap:wrap;gap:.5rem}
+    .city-btn{background:linear-gradient(180deg,#f3f4ff,#efe9ff);border:0;padding:.45rem .7rem;border-radius:.5rem;font-size:.95rem;color:#0f172a;cursor:pointer;transition:transform .12s,box-shadow .12s}
+    .city-btn:hover{transform:translateY(-3px);box-shadow:0 8px 20px rgba(79,70,229,0.08)}
+    .city-btn.active{background:linear-gradient(90deg,var(--brand-1),var(--brand-2));color:white;box-shadow:0 12px 30px rgba(79,70,229,0.14)}
+    .back-btn{background:transparent;border:0;color:var(--brand-1);font-weight:700;cursor:pointer}
+
+    /* START: City Search Results Styles */
+    .search-results-grid {
+        margin-top: 1rem;
+        display: none; /* Hidden by default */
+        flex-direction: column;
+        gap: 0.75rem;
+        max-height: 400px;
+        overflow-y: auto;
+        padding: 0.5rem;
+        background: #f9fafb;
+        border-radius: 12px;
+        border: 1px solid #eef2f7;
+    }
+    .search-results-grid.visible {
+        display: flex;
+    }
+    .city-result-card {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 0.75rem 1rem;
+        background: #ffffff;
+        border-radius: 8px;
+        box-shadow: 0 4px 10px rgba(13, 20, 34, 0.03);
+        border: 1px solid #eef2f7;
+        transition: all 0.2s ease;
+    }
+    .city-result-card:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 15px rgba(13, 20, 34, 0.05);
+    }
+    .city-result-info {
+        font-size: 0.95rem;
+    }
+    .city-result-info .city-name {
+        font-weight: 600;
+        color: #1f2937;
+    }
+    .city-result-info .state-name {
+        font-size: 0.85rem;
+        color: #6b7280;
+    }
+    .city-result-proceed-btn {
+        background: linear-gradient(180deg, #f3f4ff, #efe9ff);
+        border: 0;
+        padding: 0.45rem 0.9rem;
+        border-radius: 0.5rem;
+        font-size: 0.9rem;
+        font-weight: 600;
+        color: var(--brand-1);
+        cursor: pointer;
+        transition: transform 0.12s, box-shadow 0.12s;
+    }
+    .city-result-proceed-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 15px rgba(79, 70, 229, 0.1);
+    }
+    /* END: City Search Results Styles */
+
+    /* Modal / transparent popup for cities */
+    .modal-overlay{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;z-index:60;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+    .modal-overlay.hidden{display:none}
+    .modal-backdrop{position:absolute;inset:0;background:rgba(7,9,23,0.45)}
+    .modal-card{position:relative;background:linear-gradient(180deg, rgba(255,255,255,0.95), rgba(250,250,255,0.92));border-radius:14px;padding:18px;max-width:720px;width:92%;box-shadow:0 30px 80px rgba(2,6,23,0.35);border:1px solid rgba(255,255,255,0.6);backdrop-filter:blur(4px);}
+    .modal-card button{display:inline-flex;visibility:visible;opacity:1}
+    .modal-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+    .modal-title{font-weight:800;font-size:1.05rem;color:var(--brand-1)}
+    .modal-close{background:transparent;border:0;color:#374151;font-weight:700;cursor:pointer}
+    .modal-city-grid{display:flex;flex-wrap:wrap;gap:.5rem;max-height:48vh;overflow:auto;padding-right:4px}
+    .modal-proceed{margin-top:12px;display:flex;justify-content:flex-end}
+    #city-modal-proceed{display:inline-flex}
+    #city-modal-proceed.hidden{display:none}
+
+    /* Small adjustments for mobile card inside modal */
+    @media (max-width:480px){.modal-card{padding:14px;width:95%}.modal-city-grid{gap:.4rem}}
+    /* Force visibility for Let's Get Started section in case reveal doesn't trigger */
+    #book-now.reveal{opacity:1 !important;transform:none !important}
+
+    /* ADDED: Form styles for design request modal */
+    .form-label {
+        font-size: 0.875rem; /* 14px */
+        font-weight: 600;
+        color: #374151; /* gray-700 */
+        margin-bottom: 0.5rem; /* 8px */
+        display: block;
+    }
+    .form-input, .form-textarea {
+        width: 100%;
+        padding: 0.75rem 1rem;
+        border-radius: 0.75rem; /* 12px */
+        border: 1px solid rgba(79, 70, 229, 0.2); /* brand-1 at 20% */
+        background: rgba(255, 255, 255, 0.5); /* Semi-transparent white */
+        backdrop-filter: blur(4px);
+        -webkit-backdrop-filter: blur(4px);
+        box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        transition: border-color 0.3s, box-shadow 0.3s;
+    }
+    .form-input:focus, .form-textarea:focus {
+        outline: none;
+        border-color: rgba(79, 70, 229, 0.7); /* brand-1 at 70% */
+        box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.15);
+    }
+    .form-textarea {
+        min-height: 120px;
+        resize: vertical;
+    }
+
+    /* ADDED: Template Selection Modal Styles */
+    .modal-template-grid {
+        display: grid;
+        grid-template-columns: repeat(1, 1fr);
+        gap: 0.75rem; /* 12px */
+        max-height: 60vh;
+        overflow-y: auto;
+        padding: 0.25rem; /* 4px */
+    }
+    @media (min-width: 640px) { /* sm */
+        .modal-template-grid {
+            grid-template-columns: repeat(2, 1fr);
+        }
+    }
+    @media (min-width: 1024px) { /* lg */
+        .modal-template-grid {
+            grid-template-columns: repeat(3, 1fr);
+        }
+    }
+    .template-preview-card {
+        background: #ffffff;
+        border: 2px solid #e5e7eb; /* gray-200 */
+        border-radius: 0.75rem; /* 12px */
+        padding: 0.75rem;
+        cursor: pointer;
+        transition: all 0.2s ease-out;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.04);
+        /* REMOVED: font-family */
+    }
+    .template-preview-card:hover {
+        transform: translateY(-4px) scale(1.02);
+        box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+    }
+    .template-preview-card.active {
+        border-color: var(--brand-1);
+        box-shadow: 0 10px 25px rgba(79, 70, 229, 0.2);
+        transform: scale(1.02);
+        ring-width: 4px; /* Note: Ring utilities might need adjustments or direct box-shadow */
+        box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.15), 0 10px 25px rgba(79, 70, 229, 0.2);
+    }
+    /* REMOVED: display template specific styles */
+    /* UPDATED: Add styles for template title if needed */
+    .template-title {
+         font-family: 'Inter', sans-serif; /* Use main font */
+         font-size: 0.8rem;
+         font-weight: 600;
+         color: #4b5563; /* gray-600 */
+         text-align: center;
+         margin-top: 0.25rem;
+    }
+
+    /* START: Notification Pop-up Styles */
+    #notification-popup {
+        transform: translateX(120%);
+    }
+    #notification-popup.show {
+        transform: translateX(0);
+        opacity: 1;
+    }
+    .notification-icon-success {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 32px;
+        height: 32px;
+        border-radius: 9999px;
+        background-color: #dcfce7; /* green-100 */
+        color: #16a34a; /* green-600 */
+    }
+    .notification-icon-error {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 32px;
+        height: 32px;
+        border-radius: 9999px;
+        background-color: #fee2e2; /* red-100 */
+        color: #dc2626; /* red-600 */
+    }
+    .notification-icon-info {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 32px;
+        height: 32px;
+        border-radius: 9999px;
+        background-color: #e0f2fe; /* sky-100 */
+        color: #0284c7; /* sky-600 */
+    }
+    /* END: Notification Pop-up Styles */
+    </style>
+</head>
+<body class="font-sans bg-gray-50 text-gray-800">
+
+    <!-- Header -->
+    <!-- UPDATED: Header classes for blurred-glass effect -->
+    <header id="main-header" class="bg-white/80 backdrop-blur-lg shadow-sm sticky top-0 z-50 transition-all duration-300">
+        <nav class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo -->
+                <div class="flex-shrink-0 flex items-center">
+                    <!-- UPDATED: Logo style -->
+                    <!-- UPDATED: Text changed -->
+                    <span class="text-3xl font-bold text-gradient">Name Chnage Ads.IN</span>
+                </div>
+                
+                <!-- Desktop Navigation -->
+                <!-- UPDATED: Nav link classes -->
+                <div class="hidden sm:ml-6 sm:flex sm:space-x-8 items-center">
+                    <!-- START: Navigation Update -->
+                    <a href="#" class="nav-link active inline-flex items-center px-1 pt-1 text-lg font-medium">Home</a>
+                    <a href="#services" class="nav-link inline-flex items-center px-1 pt-1 text-lg font-medium text-gray-500">Services</a>
+                    <a href="#about" class="nav-link inline-flex items-center px-1 pt-1 text-lg font-medium text-gray-500">About</a>
+                    <button id="contact-nav-btn" type="button" class="nav-link inline-flex items-center px-1 pt-1 text-lg font-medium text-gray-500">Contact</button>
+                    <!-- END: Navigation Update -->
+
+                    <!-- Language Dropdown -->
+                    <div class="relative dropdown">
+                        <button class="nav-link inline-flex items-center px-1 pt-1 text-lg font-medium text-gray-500">
+                            <span>Language</span>
+                            <svg class="ml-1 h-5 w-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                                <path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd" />
+                            </svg>
+                        </button>
+                        <div class="dropdown-menu absolute hidden bg-white shadow-lg rounded-lg mt-0 w-36 py-2 z-50">
+                            <a href="#" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">English</a>
+                            <a href="#" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">हिन्दी (Hindi)</a>
+                            <a href="#" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">मराठी (Marathi)</a>
+                        </div>
+                    </div>
+                    
+                    <!-- UPDATED: Call button to use btn-glow style -->
+                    <a href="tel:9830629298" class="ml-4 btn-glow inline-flex items-center px-5 py-3 rounded-lg text-base font-medium text-white transition-all duration-300 transform">
+                        <ion-icon name="call-outline" class="mr-2"></ion-icon>
+                        CALL US: 9830629298
+                    </a>
+                </div>
+                
+                <!-- Mobile Menu Button -->
+                <div class="sm:hidden">
+                    <button type="button" id="mobile-menu-button" class="inline-flex items-center justify-center p-2 rounded-md text-gray-400 hover:text-gray-500 hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-indigo-500" aria-expanded="false">
+                        <span class="sr-only">Open main menu</span>
+                        <svg class="block h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Mobile Menu -->
+            <div class="sm:hidden mobile-menu" id="mobile-menu">
+                <div class="px-2 pt-2 pb-3 space-y-1">
+                    <!-- START: Mobile Navigation Update -->
+                    <a href="#" class="block px-3 py-2 rounded-md text-base font-medium text-gray-900 bg-indigo-50" aria-current="page">Home</a>
+                    <a href="#services" class="block px-3 py-2 rounded-md text-base font-medium text-gray-500 hover:text-gray-900 hover:bg-gray-50">Services</a>
+                    <a href="#about" class="block px-3 py-2 rounded-md text-base font-medium text-gray-500 hover:text-gray-900 hover:bg-gray-50">About</a>
+                    <button id="contact-mobile-btn" type="button" class="block w-full text-left px-3 py-2 rounded-md text-base font-medium text-gray-500 hover:text-gray-900 hover:bg-gray-50">Contact</button>
+                    <!-- END: Mobile Navigation Update -->
+                    <a href="#" class="block px-3 py-2 rounded-md text-base font-medium text-gray-500 hover:text-gray-900 hover:bg-gray-50">Language</a>
+                    <a href="tel:9830629298" class="block w-full text-center px-4 py-3 mt-2 border border-transparent rounded-lg text-base font-medium text-white bg-indigo-600 hover:bg-indigo-700 shadow-sm">
+                        CALL US: 9830629298
+                    </a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <main>
+        <!-- UPDATED: Hero classes for new layout and blobs -->
+        <div class="relative hero-wrap gradient-move bg-animated overflow-hidden min-h-[90vh] lg:min-h-screen flex items-center">
+            <!-- floating blobs -->
+            <div class="blob" style="width:450px;height:450px;left:-100px;top:-100px;background:radial-gradient(circle at 30% 30%, rgba(79,70,229,0.7), rgba(124,58,237,0.4)); animation:float 8s ease-in-out infinite;"></div>
+            <div class="blob" style="width:350px;height:350px;right:-100px;bottom:0;background:radial-gradient(circle at 30% 30%, rgba(6,182,212,0.6), rgba(124,58,237,0.25)); animation:float-fast 10s ease-in-out infinite;opacity:.8"></div>
+            
+            <!-- UPDATED: Grid layout for hero -->
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8 z-10">
+                <div class="grid lg:grid-cols-2 gap-12 items-center">
+                    <!-- Text Content -->
+                    <main class="mx-auto max-w-xl text-center lg:text-left">
+                        <div class="hero-content reveal">
+                            <!-- UPDATED: Text color for better contrast on gradient -->
+                            <h1 class="text-4xl tracking-tight font-extrabold text-gray-900 sm:text-5xl md:text-6xl">
+                                <span class="block xl:inline">Book Your</span>
+                                <span class="block xl:inline text-gradient">Change Of Name Ad</span>
+                                <span class="block xl:inline">in Newspapers Instantly.</span>
+                            </h1>
+                            <p class="mt-3 text-base text-gray-700 sm:mt-5 sm:text-lg md:mt-5 md:text-xl">
+                                Fulfill all legal requirements for your passport, PAN card, or bank documents with our simple 3-step online booking. India's most trusted ad platform.
+                            </p>
+                            <div class="mt-5 sm:mt-8 sm:flex sm:justify-center lg:justify-start">
+                                <div class="rounded-md">
+                                    <a href="#book-now" class="btn-glow" aria-label="Book your ad">
+                                        Book Your Ad Now
+                                    </a>
+                                </div>
+                                <!-- UPDATED: Outline button for new hero style -->
+                                <div class="mt-3 sm:mt-0 sm:ml-3">
+                                    <a href="#how-to-book" class="btn-outline" aria-label="Learn how to book">
+                                        Learn How
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </main>
+                    
+                    <!-- Image / Visual Content -->
+                    <div class="relative reveal hidden lg:block">
+                        <div class="bg-white/60 backdrop-blur-lg p-6 rounded-2xl shadow-2xl transform rotate-3 transition-transform duration-500 hover:rotate-1 hover:scale-105">
+                            <img id="hero-img" class="rounded-lg shadow-lg w-full h-full object-cover" src="https://placehold.co/1000x800/E9EBFB/4F46E5?text=Affidavit+and+Newspaper+Mockup" alt="Mockup of a legal affidavit and a newspaper name change advertisement">
+                        </div>
+                         <div class="absolute -bottom-8 -left-8 w-48 h-48 bg-white/60 backdrop-blur-lg p-4 rounded-2xl shadow-2xl transform -rotate-6 transition-transform duration-500 hover:-rotate-3 hover:scale-105">
+                             <img class="rounded-lg shadow-md w-full h-full object-cover" src="https://placehold.co/400x400/F0E7FF/7C3AED?text=Govt.+Seal" alt="Mockup of a government or notary seal">
+                         </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Features Section (from user content) -->
+        <section class="py-20 bg-white reveal">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
+                    <div class="p-8 shadow-sm rounded-lg border border-gray-100 reveal">
+                         <ion-icon name="flash-outline" class="text-5xl text-indigo-500"></ion-icon>
+                        <h3 class="text-2xl font-bold text-gray-900 mt-4">Instant Ad Booking</h3>
+                        <p class="mt-2 text-base text-gray-500">Find the cheapest newspaper anywhere in India in 30+ languages.</p>
+                    </div>
+                    <div class="p-8 shadow-sm rounded-lg border border-gray-100 reveal">
+                        <ion-icon name="color-palette-outline" class="text-5xl text-indigo-500"></ion-icon>
+                        <h3 class="text-2xl font-bold text-gray-900 mt-4">Free Ad Designing</h3>
+                        <p class="mt-2 text-base text-gray-500">Ad Designing is complementary! No additional cost.</p>
+                    </div>
+                    <div class="p-8 shadow-sm rounded-lg border border-gray-100 reveal">
+                        <ion-icon name="calendar-outline" class="text-5xl text-indigo-500"></ion-icon>
+                        <h3 class="text-2xl font-bold text-gray-900 mt-4">Flexible Deadline</h3>
+                        <p class="mt-2 text-base text-gray-500">Book anytime anywhere with instant support for next day release.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+    <!-- How To Book Section (from user content) -->
+    <section id="how-to-book" class="py-20 bg-gray-50 reveal">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center">
+                    <h2 class="text-base font-semibold text-indigo-600 tracking-wide uppercase">3 easy steps.</h2>
+                    <p class="mt-2 text-4xl font-extrabold text-gray-900 sm:text-5xl">
+                        How to Book a Change Of Name Ad?
+                    </p>
+                </div>
+
+                        <div class="mt-16 relative steps-wrap">
+                            <!-- decorative connecting line removed to avoid overlapping content -->
+                            <div class="grid gap-8 md:grid-cols-3">
+                                <!-- Step 1 -->
+                                <div class="step-card reveal flex flex-col items-start md:items-center text-left md:text-center">
+                                    <div class="flex items-center md:flex-col md:space-y-4">
+                                        <div class="step-badge bg-gradient-to-r from-indigo-600 to-purple-600 mr-4 md:mr-0">
+                                            <span class="text-lg">1</span>
+                                        </div>
+                                        <div class="md:w-64">
+                                            <h3 class="step-title text-lg md:text-xl">Choose publication & edition</h3>
+                                            <p class="step-desc mt-2 text-sm md:text-base">Pick the newspaper, language and specific edition (city/zone). Use filters to sort by price, circulation or earliest release date. We show exact rates and available release dates.</p>
+                                        </div>
+                                    </div>
+                                    <div class="mt-4 md:mt-6">
+                                        <a href="#book-now" class="inline-flex items-center gap-2 btn-outline">Start with location</a>
+                                    </div>
+                                </div>
+
+                                <!-- Step 2 -->
+                                <div class="step-card reveal flex flex-col items-start md:items-center text-left md:text-center">
+                                    <div class="flex items-center md:flex-col md:space-y-4">
+                                        <div class="step-badge bg-gradient-to-r from-cyan-500 to-indigo-600 mr-4 md:mr-0">
+                                            <span class="text-lg">2</span>
+                                        </div>
+                                        <div class="md:w-64">
+                                            <h3 class="step-title text-lg md:text-xl">Compose & upload documents</h3>
+                                            <p class="step-desc mt-2 text-sm md:text-base">Write your ad using our templates or choose a free-designed layout. Upload your notarized affidavit or gazette. We show a live preview so you can confirm layout, spelling and page position.</p>
+                                        </div>
+                                    </div>
+                                    <div class="mt-4 md:mt-6">
+                                        <a href="#" class="inline-flex items-center gap-2 btn-outline" aria-disabled="true">Preview template</a>
+                                    </div>
+                                </div>
+
+                                <!-- Step 3 -->
+                                <div class="step-card reveal flex flex-col items-start md:items-center text-left md:text-center">
+                                    <div class="flex items-center md:flex-col md:space-y-4">
+                                        <div class="step-badge bg-gradient-to-r from-green-500 to-teal-400 mr-4 md:mr-0">
+                                            <span class="text-lg">3</span>
+                                        </div>
+                                        <div class="md:w-64">
+                                            <h3 class="step-title text-lg md:text-xl">Confirm order & pay securely</h3>
+                                            <p class="step-desc mt-2 text-sm md:text-base">Choose your release date, confirm the invoice, and pay via cards, net-banking or wallets. You will receive an instant booking confirmation, invoice and customer support contact.</p>
+                                        </div>
+                                    </div>
+                                    <div class="mt-4 md:mt-6">
+                                        <a href="#" class="inline-flex items-center gap-2 btn-glow">Proceed to Payment</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+            </div>
+        </section>
+
+    <!-- Booking Form Section (Updated with user content) -->
+    <section id="book-now" class="py-20 bg-indigo-50 reveal">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="max-w-3xl mx-auto">
+                    <h2 class="text-center text-4xl font-extrabold text-gray-900 sm:text-5xl">
+                        Let's Get Started
+                    </h2>
+                    <p class="text-center mt-4 text-xl text-gray-500">
+                        Select your location to see the best newspaper rates.
+                    </p>
+
+                    <div class="mt-12 bg-white shadow-2xl rounded-2xl p-6 sm:p-10 border border-gray-100">
+                        <div class="grid grid-cols-1 gap-y-6">
+                            <!-- Location Selection (from user content) -->
+                            <div>
+                                    <!-- keep native select hidden (data source) -->
+                                    <select id="location" name="location" class="hidden">
+                                        <optgroup label="Andhra Pradesh">
+                                            <option value="Vijayawada">Vijayawada</option>
+                                            <option value="Visakhapatnam">Visakhapatnam</option>
+                                            <option value="Hyderabad">Hyderabad</option>
+                                            <option value="Rajahmundry">Rajahmundry</option>
+                                            <option value="Tirupati">Tirupati</option>
+                                            <option value="Anantapur">Anantapur</option>
+                                            <option value="Chittoor">Chittoor</option>
+                                            <option value="Guntur">Guntur</option>
+                                            <option value="Kadapa">Kadapa</option>
+                                            <option value="Amravathi (Krishna)">Amravathi (Krishna)</option>
+                                            <option value="Kurnool">Kurnool</option>
+                                            <option value="Mahabubnagar">Mahabubnagar</option>
+                                            <option value="Nellore">Nellore</option>
+                                            <option value="Prakasam">Prakasam</option>
+                                            <option value="Srikakulam">Srikakulam</option>
+                                            <option value="Amaravathi (NTR)">Amaravathi (NTR)</option>
+                                            <option value="Vizianagaram">Vizianagaram</option>
+                                            <option value="East Godavari">East Godavari</option>
+                                            <option value="SPSR Nellore">SPSR Nellore</option>
+                                            <option value="Ananthapur">Ananthapur</option>
+                                            <option value="Ongole">Ongole</option>
+                                            <option value="Tadepalligudem">Tadepalligudem</option>
+                                            <option value="Vizianagaram + PP. Manyam">Vizianagaram + PP. Manyam</option>
+                                            <option value="Kadapa YSR">Kadapa YSR</option>
+                                            <option value="Krishna">Krishna</option>
+                                            <option value="West Godavari">West Godavari</option>
+                                            <option value="Sangareddy">Sangareddy</option>
+                                            <option value="Manyam">Manyam</option>
+                                            <option value="Andhra Pradesh">Andhra Pradesh</option>
+                                            <option value="Visakha">Visakha</option>
+                                            <option value="Anakapalli">Anakapalli</option>
+                                            <option value="Alluri Sitaramaraju">Alluri Sitaramaraju</option>
+                                            <option value="Eluru">Eluru</option>
+                                            <option value="Palnadu (Narasaraopet)">Palnadu (Narasaraopet)</option>
+                                            <option value="Bapatla">Bapatla</option>
+                                            <option value="Annamaiah">Annamaiah</option>
+                                            <option value="Sri Satyasai (Puttaparthi)">Sri Satyasai (Puttaparthi)</option>
+                                            <option value="Nandyala">Nandyala</option>
+                                            <option value="Kakinada">Kakinada</option>
+                                            <option value="Konaseema (Amalapuram)">Konaseema (Amalapuram)</option>
+                                        </optgroup>
+                                        <optgroup label="Arunachal Pradesh">
+                                            <option value="Itanagar">Itanagar</option>
+                                            <option value="Arunachal pradesh">Arunachal pradesh</option>
+                                            <option value="Naharlagun">Naharlagun</option>
+                                        </optgroup>
+                                        <optgroup label="Assam">
+                                            <option value="Guwahati">Guwahati</option>
+                                            <option value="Dibrugarh">Dibrugarh</option>
+                                            <option value="Lakhimpur">Lakhimpur</option>
+                                            <option value="Bongaigaon">Bongaigaon</option>
+                                            <option value="Silchar">Silchar</option>
+                                            <option value="Jorhat">Jorhat</option>
+                                            <option value="Tinsukia">Tinsukia</option>
+                                            <option value="Kokrajhar">Kokrajhar</option>
+                                        </optgroup>
+                                        <optgroup label="Bihar">
+                                            <option value="Patna">Patna</option>
+                                            <option value="Bhagalpur">Bhagalpur</option>
+                                            <option value="Muzaffarpur">Muzaffarpur</option>
+                                        </optgroup>
+                                        <optgroup label="Chandigarh">
+                                            <option value="Chandigarh">Chandigarh</option>
+                                        </optgroup>
+                                        <optgroup label="Chhattisgarh">
+                                            <option value="Raipur">Raipur</option>
+                                            <option value="Bilaspur">Bilaspur</option>
+                                            <option value="Jagdalpur">Jagdalpur</option>
+                                            <option value="Bhillai & Durg">Bhillai & Durg</option>
+                                        </optgroup>
+                                        <optgroup label="Delhi">
+                                            <option value="Delhi">Delhi</option>
+                                            <option value="New Delhi">New Delhi</option>
+                                        </optgroup>
+                                        <optgroup label="Goa">
+                                            <option value="Goa">Goa</option>
+                                            <option value="Panaji">Panaji</option>
+                                        </optgroup>
+                                        <optgroup label="Gujarat">
+                                            <option value="Ahmedabad">Ahmedabad</option>
+                                            <option value="Surat">Surat</option>
+                                            <option value="Baroda">Baroda</option>
+                                            <option value="Bhavnagar">Bhavnagar</option>
+                                            <option value="Rajkot">Rajkot</option>
+                                            <option value="Bhuj">Bhuj</option>
+                                        </optgroup>
+                                        <optgroup label="Haryana">
+                                            <option value="Hisar">Hisar</option>
+                                            <option value="Panipat">Panipat</option>
+                                            <option value="Ambala">Ambala</option>
+                                            <option value="Rohtak">Rohtak</option>
+                                            <option value="Jalandhar">Jalandhar</option>
+                                            <option value="Rewari">Rewari</option>
+                                            <option value="Faridabad">Faridabad</option>
+                                            <option value="Haryana">Haryana</option>
+                                        </optgroup>
+                                        <optgroup label="Himachal Pradesh">
+                                            <option value="Bilaspur_HP">Bilaspur</option>
+                                            <option value="Palampur">Palampur</option>
+                                            <option value->Dharamshala</option>
+                                            <option value="Shimla">Shimla</option>
+                                            <option value="Himachal Pradesh">Himachal Pradesh</option>
+                                            <option value="Himachal">Himachal</option>
+                                        </optgroup>
+                                        <optgroup label="Jammu and Kashmir">
+                                            <option value="Jammu and Kashmir">Jammu and Kashmir</option>
+                                            <option value="Jammu">Jammu</option>
+                                        </optgroup>
+                                        <optgroup label="Jharkhand">
+                                            <option value="Ranchi">Ranchi</option>
+                                            <option value="Dhanbad">Dhanbad</option>
+                                            <option value="Jamshedpur">Jamshedpur</option>
+                                            <option value="Deoghar">Deoghar</option>
+                                        </optgroup>
+                                        <optgroup label="Karnataka">
+                                            <option value="Hubli">Hubli</option>
+                                            <option value="Mangalore">Mangalore</option>
+                                            <option value="Mysore">Mysore</option>
+                                            <option value="Bangalore">Bangalore</option>
+                                            <option value="Belgaum">Belgaum</option>
+                                            <option value="Gulbarga">Gulbarga</option>
+                                            <option value="Shimoga">Shimoga</option>
+                                            <option value="Gangawati">Gangawati</option>
+                                            <option value="Chitradurga">Chitradurga</option>
+                                            <option value="Bagalkote">Bagalkote</option>
+                                            <option value="Karnataka">Karnataka</option>
+                                            <option value="Davangere">Davangere</option>
+                                            <option value="Hassan">Hassan</option>
+                                            <option value="Manipal">Manipal</option>
+                                            <option value="Kolar">Kolar</option>
+                                            <option value="Tumkur">Tumkur</option>
+                                            <option value="Bijapur">Bijapur</option>
+                                            <option value="Gulbarga (Kalaburagi)">Gulbarga (Kalaburagi)</option>
+                                        </optgroup>
+                                        <optgroup label="Kerala">
+                                            <option value="Kannur">Kannur</option>
+                                            <option value="Kochi">Kochi</option>
+                                            <option value="Kollam">Kollam</option>
+                                            <option value="Kottayam">Kottayam</option>
+                                            <option value="Kozhikode">Kozhikode</option>
+                                            <option value="Malappuram">Malappuram</option>
+                                            <option value="Palakkad">Palakkad</option>
+                                            <option value="Pathanamthitta">Pathanamthitta</option>
+                                            <option value="Trivandrum">Trivandrum</option>
+                                            <option value="Thrissur">Thrissur</option>
+                                            <option value="Alappuzha">Alappuzha</option>
+                                            <option value="Thiruvanthapuram">Thiruvanthapuram</option>
+                                            <option value="Kerala">Kerala</option>
+                                            <option value="Ernakulam">Ernakulam</option>
+                                            <option value="Calicut">Calicut</option>
+                                            <option value="Trissur">Trissur</option>
+                                        </optgroup>
+                                        <optgroup label="Madhya Pradesh">
+                                            <option value="Bhopal">Bhopal</option>
+                                            <option value="Gwalior">Gwalior</option>
+                                            <option value="Jabalpur">Jabalpur</option>
+                                            <option value="Indore">Indore</option>
+                                            <option value="Ujjain">Ujjain</option>
+                                            <option value="Satna">Satna</option>
+                                            <option value="Chhindwara">Chhindwara</option>
+                                            <option value="Ratlam">Ratlam</option>
+                                            <option value="Madhya Pradesh">Madhya Pradesh</option>
+                                            <option value="Khandwa">Khandwa</option>
+                                            <option value="Sagar">Sagar</option>
+                                            <option value="Hoshangabad">Hoshangabad</option>
+                                        </optgroup>
+                                        <optgroup label="Maharashtra">
+                                            <option value="Mumbai">Mumbai</option>
+                                            <option value="Pune">Pune</option>
+                                            <option value="Nagpur">Nagpur</option>
+                                            <option value="Ahmednagar">Ahmednagar</option>
+                                            <option value="Nashik">Nashik</option>
+                                            <option value="Kolhapur">Kolhapur</option>
+                                            <option value="Satara">Satara</option>
+                                            <option value="Solapur">Solapur</option>
+                                            <option value="Aurangabad">Aurangabad</option>
+                                            <option value="Jalgaon">Jalgaon</option>
+                                            <option value="Akola">Akola</option>
+                                            <option value="Khandesh">Khandesh</option>
+                                            <option value="Sangli">Sangli</option>
+                                            <option value="Ratnagiri">Ratnagiri</option>
+                                            <option value="Dhule">Dhule</option>
+                                            <option value="Latur">Latur</option>
+                                            <option value="Nanded">Nanded</option>
+                                            <option value="Sindhudurg">Sindhudurg</option>
+                                            <option value="Nasik">Nasik</option>
+                                        </optgroup>
+                                        <optgroup label="Mizoram">
+                                            <option value="Aizawl">Aizawl</option>
+                                        </optgroup>
+                                        <optgroup label="Odisha">
+                                            <option value="Angul">Angul</option>
+                                            <option value="Balasore">Balasore</option>
+                                            <option value="Berhampur">Berhampur</option>
+                                            <option value="Bhubaneswar">Bhubaneswar</option>
+                                            <option value="Cuttack">Cuttack</option>
+                                            <option value="Jeypore">Jeypore</option>
+                                            <option value="Rourkela">Rourkela</option>
+                                            <option value="Sambalpur">Sambalpur</option>
+                                            <option value="Orissa">Orissa</option>
+                                            <option value="Panikoilli">Panikoilli</option>
+                                            <option value="Jajpur">Jajpur</option>
+                                        </optgroup>
+                                        <optgroup label="Punjab">
+                                            <option value="Jalandhar_PB">Jalandhar</option>
+                                            <option value="Ludhiana">Ludhiana</option>
+                                            <option value="Bathinda">Bathinda</option>
+                                            <option value="Amritsar">Amritsar</option>
+                                            <option value="Punjab">Punjab</option>
+                                            <option value="Bhiwani">Bhiwani</option>
+                                            <option value="Pathankot">Pathankot</option>
+                                        </optgroup>
+                                        <optgroup label="Rajasthan">
+                                            <option value="Jaipur">Jaipur</option>
+                                            <option valuea="Ajmer">Ajmer</option>
+                                            <option value="Alwar">Alwar</option>
+                                            <option value="Banswara">Banswara</option>
+                                            <option value="Bhilwara">Bhilwara</option>
+                                            <option value="Bikaner">Bikaner</option>
+                                            <option value="Jodhpur">Jodhpur</option>
+                                            <option value="Kota">Kota</option>
+                                            <option value="Pali">Pali</option>
+                                            <option value="Sikar">Sikar</option>
+                                            <option value="Sriganganagar">Sriganganagar</option>
+                                            <option value="Udaipur">Udaipur</option>
+                                            <option value="Jaipur City">Jaipur City</option>
+                                            <option value="Alwar City">Alwar City</option>
+                                            <option value="Bharatpur">Bharatpur</option>
+                                            <option value="Barmer">Barmer</option>
+                                            <option value="Nagaur">Nagaur</option>
+                                        </optgroup>
+                                        <optgroup label="Sikkim">
+                                            <option value="Gangtok">Gangtok</option>
+                                        </optgroup>
+                                        <optgroup label="Tamil Nadu">
+                                            <option value="Chennai">Chennai</option>
+                                            <option value="Coimbatore">Coimbatore</option>
+                                            <option valueV="Madurai">Madurai</option>
+                                            <option value="Trichy">Trichy</option>
+                                            <option value="Vellore">Vellore</option>
+                                            <option value="Chennai(Mon-Sat)">Chennai(Mon-Sat)</option>
+                                            <option value="Cuddalore">Cuddalore</option>
+                                            <option value="Dindigul">Dindigul</option>
+                                            <option value="Erode">Erode</option>
+                                            <option value="Nagercoil">Nagercoil</option>
+                                            <option value="Salem">Salem</option>
+                                            <option value="Tirunelveli">Tirunelveli</option>
+                                            <option value="Thanjavur">Thanjavur</option>
+                                            <option value="Pondicherry">Pondicherry</option>
+                                            <option value="Trichy & Madurai">Trichy & Madurai</option>
+                                            <option value="Tamil Nadu">Tamil Nadu</option>
+                                            <option value="Tirupur">Tirupur</option>
+                                            <option value="Chennai(Sunday)">Chennai(Sunday)</option>
+                                        </optgroup>
+                                        <optgroup label="Uttar Pradesh">
+                                            <option value="Lucknow">Lucknow</option>
+                                            <option value="Kanpur">Kanpur</option>
+                                            <option value="Meerut">Meerut</option>
+                                            <option value="Agra">Agra</option>
+                                            <option value="Varanasi">Varanasi</option>
+                                            <option value="Bareilly">Bareilly</option>
+                                            <option value="Moradabad">Moradabad</option>
+                                            <option value="Aligarh">Aligarh</option>
+                                            <option value="Jhansi">Jhansi</option>
+                                            <option value="Allahabad">Allahabad</option>
+                                            <option value="Gorakhpur">Gorakhpur</option>
+                                        </optgroup>
+                                        <optgroup label="Uttarakhand">
+                                            <option value="Dehradun">Dehradun</option>
+                                            <option value="Haldwani">Haldwani</option>
+                                            <option value="Nainital">Nainital</option>
+                                        </optgroup>
+                                        <optgroup label="West Bengal">
+                                            <option value="Kolkata">Kolkata</option>
+                                            <option value="Siliguri">Siliguri</option>
+                                            <option value="North Bengal">North Bengal</option>
+                                            <option value="Burdwan">Burdwan</option>
+                                            <option value="Purulia">Purulia</option>
+                                            <option value="Bankura">Bankura</option>
+                                            <option value="Birbhum">Birbhum</option>
+                                            <option valueka="Nadia">Nadia</option>
+                                            <option value="Murshidabad">Murshidabad</option>
+                                            <option value="Medinipur">Medinipur</option>
+                                            <option value="North and South 24 Pgs">North and South 24 Pgs</option>
+                                            <option value="Howrah">Howrah</option>
+                                            <option value="Hooghly">Hooghly</option>
+                                            <option value="Coochbehar">Coochbehar</option>
+                                            <option value="Asansol Durgapur">Asansol Durgapur</option>
+                                            <option value="Malda">Malda</option>
+                                            <option value="Alipurduar">Alipurduar</option>
+                                            <option value="Jalpaiguri">Jalpaiguri</option>
+                                        </optgroup>
+                                    </select>
+                                </div>
+                                <!-- Custom location picker UI -->
+                                <div class="location-picker">
+                                    <input id="loc-search" class="loc-search" placeholder="Search city or state (e.g. Mumbai)" aria-label="Search location">
+                                    
+                                    <!-- START: City Search Results Grid -->
+                                    <div id="search-results-grid" class="search-results-grid" aria-live="polite">
+                                        <!-- City search results will be injected here by JS -->
+                                    </div>
+                                    <!-- END: City Search Results Grid -->
+
+                                    <div id="states-grid" class="states-grid" aria-live="polite"></div>
+                                    <div id="city-panel" class="city-panel hidden" aria-live="polite" aria-hidden="true">
+                                        <div class="city-panel-header">
+                                            <div id="city-panel-title" class="city-panel-title">Cities</div>
+                                            <div>
+                                                <button id="city-back" class="back-btn">← Back</button>
+                                            </div>
+                                        </div>
+                                        <div id="city-grid" class="city-grid"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                       
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    <!-- START: New Template Section -->
+    <section id="template-section" class="py-20 bg-white reveal">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Section Header -->
+            <div class="text-center">
+                <h2 class="text-base font-semibold text-indigo-600 tracking-wide uppercase">Step 2</h2>
+                <p class="mt-2 text-4xl font-extrabold text-gray-900 sm:text-5xl">
+                    Choose Your Ad Template
+                </p>
+                <p class="text-center mt-4 text-xl text-gray-500 max-w-2xl mx-auto">
+                    Select a layout to start composing your ad. You can also let our team design it for you for free.
+                </p>
+            </div>
+
+            <!-- Template Grid -->
+            <div class="mt-16 grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+                
+                <!-- Template Card 1: Classified Text -->
+                <div class="rounded-xl shadow-lg bg-white p-6 border-2 border-gray-200 hover:border-indigo-500 hover:shadow-2xl transition-all duration-300 cursor-pointer transform hover:-translate-y-2">
+                     <!-- UPDATED: Replaced text with image -->
+                    <img src="https://placehold.co/400x200/F3F4F6/6B7280?text=Text+Ad+Layout+1" alt="Classified Text Ad Template Preview" class="w-full h-32 object-cover rounded-md mb-2">
+                    <h3 class="text-xl font-bold text-gray-900 mt-5">Classified Text Ad</h3>
+                    <p class="text-base text-gray-500 mt-2 h-16">Simple, text-only format. The most common and affordable choice.</p>
+                    <!-- UPDATED: Added ID -->
+                    <button id="select-text-btn" class="mt-4 w-full text-center py-3 px-4 rounded-lg bg-gray-100 text-gray-800 font-semibold hover:bg-gray-200 transition-colors">
+                        Select
+                    </button>
+                </div>
+
+                <!-- Template Card 2: Classified Display (Recommended) -->
+                <div class="rounded-xl shadow-2xl bg-white p-6 border-2 border-indigo-500 ring-4 ring-indigo-500/20 transition-all duration-300 cursor-pointer transform hover:-translate-y-2">
+                     <!-- UPDATED: Replaced text with image -->
+                     <img src="https://placehold.co/400x200/E0E7FF/4F46E5?text=Display+Ad+Layout+1" alt="Classified Display Ad Template Preview" class="w-full h-32 object-cover rounded-md mb-2 border-2 border-gray-400">
+                    <h3 class="text-xl font-bold text-gray-900 mt-5">Classified Display Ad</h3>
+                    <p class="text-base text-gray-500 mt-2 h-16">Stand out with a border and custom text formatting. (Recommended)</p>
+                    <!-- UPDATED: Added ID -->
+                    <button id="select-display-btn" class="btn-glow mt-4 w-full text-center py-3 px-4 rounded-lg">
+                        Select Template
+                    </button>
+                </div>
+
+                <!-- Template Card 3: Free Design -->
+                <div class="rounded-xl shadow-lg bg-white p-6 border-2 border-gray-200 hover:border-indigo-500 hover:shadow-2xl transition-all duration-300 cursor-pointer transform hover:-translate-y-2">
+                    <div classD="bg-gradient-to-r from-indigo-50 to-purple-50 p-4 rounded-lg shadow-inner flex flex-col items-center justify-center h-[140px]">
+                        <ion-icon name="color-palette-outline" class="text-5xl text-indigo-500"></ion-icon>
+                        <p class="text-indigo-700 font-semibold mt-2">We'll Design It For You</p>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mt-5">Free Custom Design</h3>
+                    <p class="text-base text-gray-500 mt-2 h-16">Not sure? Our team will create a professional layout for free.</p>
+                    <!-- UPDATED: Added ID to this button -->
+                    <button id="request-design-btn" class="mt-4 w-full text-center py-3 px-4 rounded-lg bg-gray-100 text-gray-800 font-semibold hover:bg-gray-200 transition-colors">
+                        Request Design
+                    </button>
+                </div>
+
+            </div>
+        </div>
+    </section>
+    <!-- END: New Template Section -->
+
+    <!-- Other Ad Types Section -->
+    <section id="services" class="py-20 bg-gray-50 reveal"> <!-- Added ID for nav -->
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16">
+                    <h2 class="text-4xl font-extrabold text-gray-900 sm:text-5xl">
+                        All Your Advertising Needs
+                    </h2>
+                    <p class="text-center mt-4 text-xl text-gray-500">
+                        We also specialize in a wide range of other classified and display advertisements.
+                    </p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                    <div class="feature-card p-8 reveal">
+                        <ion-icon name="business-outline" class="text-4xl text-indigo-500"></ion-icon>
+                        <h3 class="text-xl font-bold text-gray-900 mt-4">Property Ads</h3>
+                        <p class="mt-2 text-base text-gray-500">Buy, sell, or rent any property with ads in top newspapers.</p>
+                    </div>
+                    <div class="feature-card p-8 reveal">
+                        <ion-icon name="briefcase-outline" class="text-4xl text-indigo-500"></ion-icon>
+                        <h3 class="text-xl font-bold text-gray-900 mt-4">Recruitment Ads</h3>
+                        <p class="mt-2 text-base text-gray-500">Find the best talent for your company, from any city in India.</p>
+                    </div>
+                    <div class="feature-card p-8 reveal">
+                        <ion-icon name="heart-outline" class="text-4xl text-indigo-500"></ion-icon>
+                        <h3 class="text-xl font-bold text-gray-900 mt-4">Obituary Ads</h3>
+                        <p class="mt-2 text-base text-gray-500">Share remembrances and funeral details with sensitivity and ease.</p>
+                    </div>
+                    <div class="feature-card p-8 reveal">
+                        <ion-icon name="school-outline" class="text-4xl text-indigo-500"></ion-icon>
+                        <h3 class="text-xl font-bold text-gray-900 mt-4">Education Ads</h3>
+                        <p class="mt-2 text-base text-gray-500">Promote your institute, courses, and admissions.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    <!-- Why Book Section (from user content) -->
+    <section id="about" class="py-20 bg-white reveal"> <!-- Added ID for nav -->
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8 max-w-6xl">
+                <div class="text-center mb-16">
+                    <h2 class="text-4xl font-extrabold text-gray-900 sm:text-5xl">
+                        Why Book a Name Change Ad?
+                    </h2>
+                    <p class="text-center mt-4 text-xl text-gray-500">
+                        It's more than just an ad; it's a legal necessity.
+                    </p>
+                </div>
+                <div class="mt-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <div class="flex items-start space-x-4">
+                        <div class="flex-shrink-0 flex items-center justify-center h-12 w-12 rounded-full bg-green-100 text-green-600">
+                            <ion-icon name="checkmark-done-outline" class="text-2xl"></ion-icon>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold text-gray-900">Fulfils Legal Requirements</h3>
+                            <p class="mt-1 text-base text-gray-500">Publishing a name change ad is a mandatory step for passports, bank accounts, and other legal documents.</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start space-x-4">
+                        <div class="flex-shrink-0 flex items-center justify-center h-12 w-12 rounded-full bg-green-100 text-green-600">
+                            <ion-icon name="create-outline" class="text-2xl"></ion-icon>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold text-gray-900">Rectify Spelling Mistakes</h3>
+                            <p class="mt-1 text-base text-gray-500">A newspaper ad officially rectifies spelling errors and resolves confusion arising from them.</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start space-x-4">
+                        <div class="flex-shrink-0 flex items-center justify-center h-12 w-12 rounded-full bg-green-100 text-green-600">
+                            <ion-icon name="id-card-outline" class="text-2xl"></ion-icon>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold text-gray-900">Provides Information</h3>
+                            <p class="mt-1 text-base text-gray-500">It provides official information about a person’s identity, containing both the old and new names.</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start space-x-4">
+                        <div class="flex-shrink-0 flex items-center justify-center h-12 w-12 rounded-full bg-green-100 text-green-600">
+                            <ion-icon name="megaphone-outline" class="text-2xl"></ion-icon>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold text-gray-900">Serves as an Announcement</h3>
+                            <p class="mt-1 text-base text-gray-500">It acts as a formal public announcement of your name change, informing all relevant parties.</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start space-x-4">
+                        <div class="flex-shrink-0 flex items-center justify-center h-12 w-12 rounded-full bg-green-100 text-green-600">
+                            <ion-icon name="globe-outline" class="text-2xl"></ion-icon>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold text-gray-900">Wide Reach of Newspapers</h3>
+                            <p class="mt-1 text-base text-gray-500">In India, newspapers are read by a large number of people in cities and villages across the country.</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start space-x-4">
+                        <div class="flex-shrink-0 flex items-center justify-center h-12 w-12 rounded-full bg-green-100 text-green-600">
+                            <ion-icon name="shield-checkmark-outline" class="text-2xl"></ion-icon>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold text-gray-900">Trust & Authenticity</h3>
+                            <p class="mt-1 text-base text-gray-500">A newspaper ad serves as a public record and is trusted by government institutions like passport offices.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    <!-- Testimonials Section -->
+    <section class="py-20 bg-gray-50 reveal">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8 max-w-5xl">
+                <h2 class="text-center text-4xl font-extrabold text-gray-900 sm:text-5xl">
+                    What Our Customers Say
+                </h2>
+                <div class="mt-16 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <div class="bg-white rounded-lg shadow-lg p-8">
+                        <div class="flex text-yellow-400">
+                            <ion-icon name="star"></ion-icon>
+                            <ion-icon name="star"></ion-icon>
+                            <ion-icon name="star"></ion-icon>
+                            <ion-icon name="star"></ion-icon>
+                            <ion-icon name="star"></ion-icon>
+                        </div>
+                        <p class="mt-4 text-base text-gray-500 italic">"The process was so simple! I got my ad booked for the passport application in 5 minutes. Highly recommended."</p>
+                        <p class="mt-4 font-bold text-gray-900">- Priya S, Bangalore</p>
+                    </div>
+                    <div class="bg-white rounded-lg shadow-lg p-8">
+                        <div class="flex text-yellow-400">
+                            <ion-icon name="star"></ion-icon>
+                            <ion-icon name="star"></ion-icon>
+                            <ion-icon name="star"></ion-icon>
+                            <ion-icon name="star"></ion-icon>
+                            <ion-icon name="star"></ion-icon>
+                        </div>
+                        <p class="mt-4 text-base text-gray-500 italic">"I needed to book ads in one English and one local newspaper. NameChange Add had packages for both at the lowest cost."</p>
+                        <p class="mt-4 font-bold text-gray-900">- Ramesh K, Mumbai</p>
+                    </div>
+                    <div class="bg-white rounded-lg shadow-lg p-8">
+                        <div class="flex text-yellow-400">
+                            <ion-icon name="star"></ion-icon>
+                            <ion-icon name="star"></ion-icon>
+                            <ion-icon name="star"></ion-icon>
+                            <ion-icon name="star"></ion-icon>
+                            <ion-icon name="star-half"></ion-icon>
+                        </div>
+                        <p class="mt-4 text-base text-gray-500 italic">"Customer support was very helpful. They guided me on the correct document (affidavit) to upload."</p>
+                        <p class="mt-4 font-bold text-gray-900">- Ankit T, Delhi</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    <!-- Trust Signals Section (from user content) -->
+    <section class="py-20 trust-section reveal">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                <h2 class="text-center text-3xl sm:text-4xl font-extrabold text-white mb-16">
+                    India's Largest Newspaper Ad Booking Platform
+                </h2>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
+                    <div class="text-white">
+                        <h3 class="text-4xl sm:text-5xl font-extrabold">INS Accredited</h3>
+                        <p class="mt-3 text-lg font-medium text-indigo-100">Fully accredited by the Indian Newspaper Society, authorizing us to publish ads in all leading newspapers.</p>
+                    </div>
+                    <div class="text-white">
+                        <h3 class="text-4xl sm:text-5xl font-extrabold">3 Lakh+</h3>
+                        <p class="mt-3 text-lg font-medium text-indigo-100">We have served over 3 lakh happy customers, making us one of the leading platforms for Indian customers.</p>
+                    </div>
+                    <div class="text-white">
+                        <h3 class="text-4xl sm:text-5xl font-extrabold">Lowest Ad Cost</h3>
+                        <p class="mt-3 text-lg font-medium text-indigo-100">We provide promotional packages and the best rates to ensure you get the cheapest price for your ad.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    <!-- FAQ Section (Updated with user content) -->
+    <section id="faq" class="py-20 bg-white reveal">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8 max-w-4xl">
+                <h2 class="text-center text-4xl font-extrabold text-gray-900 sm:text-5xl">
+                    Frequently Asked Questions
+                </h2>
+                <div class="mt-16 space-y-6">
+                    <!-- FAQ 1 -->
+                    <div class="border border-gray-200 rounded-lg shadow-sm">
+                        <button class="faq-question w-full flex justify-between items-center text-left p-6 text-lg sm:text-xl font-medium text-gray-900">
+                            <span>Q. I am unfamiliar with the online ad booking process. Please help me.</span>
+                            <svg class="h-6 w-6 text-gray-400" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                            </svg>
+                        </button>
+                        <div class="faq-answer px-6 pb-6 text-base text-gray-500">
+                            Hello! The process is very easy. Here are the steps:
+                            <br>1. Select your location from the dropdown on this page.
+                            <br>2. On the next page, select your preferred newspaper (or a package of multiple newspapers).
+                            <br>3. Select your preferred ad type - Classified Text Ad or Classified Display Ad.
+                            <br>4. Compose your ad matter (we provide templates) and upload your affidavit.
+                            <br>5. Select the date you want your ad to run.
+                            <br>6. Make the payment securely online and receive your invoice.
+                        </div>
+                    </div>
+                    <!-- FAQ 2 -->
+                    <div class="border border-gray-200 rounded-lg shadow-sm">
+                        <button class="faq-question w-full flex justify-between items-center text-left p-6 text-lg sm:text-xl font-medium text-gray-900">
+                            <span>Q. I need to book ads in one English and one local language newspaper. How?</span>
+                            <svg class="h-6 w-6 text-gray-400" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                            </svg>
+                        </button>
+                        <div class="faq-answer px-6 pb-6 text-base text-gray-500">
+                            We make this easy! After you select your location, you will see special "packages" that bundle one English newspaper and one regional newspaper (like Times of India + Navbharat Times) at a discounted rate. You can book both in a single order.
+                        </div>
+                    </div>
+                    <!-- FAQ 3 -->
+                    <div class="border border-gray-200 rounded-lg shadow-sm">
+                        <button class="faq-question w-full flex justify-between items-center text-left p-6 text-lg sm:text-xl font-medium text-gray-900">
+                            <span>Q. What documents are needed to book a name change ad?</span>
+                            <svg class="h-6 w-6 text-gray-400" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                            </svg>
+                        </button>
+                        <div class="faq-answer px-6 pb-6 text-base text-gray-500">
+                            You need one primary document for verification. This can be either:
+                            <br> 1. A Notarized Affidavit for Change of Name (this is the most common document).
+                            <br> 2. A scanned copy of the Government Notification Gazette.
+                            <br>You will be prompted to upload a scanned copy of this document while booking your ad.
+                        </div>
+                    </div>
+                    <!-- FAQ 4 -->
+                    <div class="border border-gray-200 rounded-lg shadow-sm">
+                        <button class="faq-question w-full flex justify-between items-center text-left p-6 text-lg sm:text-xl font-medium text-gray-900">
+                            <span>Q. What documents are required for a minor's name change (for passport)?</span>
+                            <svg class="h-6 w-6 text-gray-400" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                            </svg>
+                        </button>
+                        <div class="faq-answer px-6 pb-6 text-base text-gray-500">
+                            For a minor (under 18), the process is similar. You will need a Notarized Affidavit testifying the name change, which must be sworn by the parent or legal guardian on behalf of the minor. You must upload a scanned copy of this document.
+                        </div>
+                    </div>
+                    <!-- Other FAQs collapsed for brevity, but logic is here -->
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer (Updated with user content) -->
+    <footer class="bg-gray-900" aria-labelledby="footer-heading">
+        <div class="container mx-auto max-w-7xl py-16 px-4 sm:px-6 lg:py-24 lg:px-8">
+            <div class="xl:grid xl:grid-cols-3 xl:gap-8">
+                <div class="space-y-8 xl:col-span-1">
+                    <!-- UPDATED: Text changed -->
+                    <span class="text-3xl sm:text-4xl font-bold text-white">Name Change Ads.IN</span>
+                    <p class="text-gray-400 text-base">
+                        India's most trusted platform for booking newspaper advertisements online.
+                    </p>
+                    <div class="flex space-x-6">
+                        <a href="#" class="text-gray-400 hover:text-white transition-colors duration-200">
+                            <span class="sr-only">Facebook</span>
+                            <ion-icon name="logo-facebook" class="text-2xl"></ion-icon>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-white transition-colors duration-200">
+                            <span class="sr-only">Instagram</span>
+                            <ion-icon name="logo-instagram" class="text-2xl"></ion-icon>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-white transition-colors duration-200">
+                            <span class="sr-only">Twitter</span>
+                            <ion-icon name="logo-twitter" class="text-2xl"></ion-icon>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-white transition-colors duration-200">
+                            <span class="sr-only">LinkedIn</span>
+                            <ion-icon name="logo-linkedin" class="text-2xl"></ion-icon>
+                        </a>
+                    </div>
+                </div>
+                <div class="mt-12 grid grid-cols-2 gap-8 xl:mt-0 xl:col-span-2">
+                    <div class="md:grid md:grid-cols-2 md:gap-8">
+                        <div>
+                            <h3 class="text-lg font-semibold text-white tracking-wider uppercase">Company</h3>
+                            <ul role="list" class="mt-4 space-y-4">
+                                <li><a href="#" class="text-base text-gray-400 hover:text-white">About Us</a></li>
+                                <li><a href="#" class="text-base text-gray-400 hover:text-white">Blog</a></li>
+                                <li><a href="#" class="text-base text-gray-400 hover:text-white">Media</a></li>
+                                <li><a href="#" class="text-base text-gray-400 hover:text-white">Join Our Team</a></li>
+                            </ul>
+                        </div>
+                        <div class="mt-12 md:mt-0">
+                            <h3 class="text-lg font-semibold text-white tracking-wider uppercase">Support</h3>
+                            <ul role="list" class="mt-4 space-y-4">
+                                <li><a href="#" class="text-base text-gray-400 hover:text-white">Contact Support</a></li>
+                                <li><a href="#faq" class="text-base text-gray-400 hover:text-white">FAQ</a></li>
+                                <li><a href="#" class="text-base text-gray-400 hover:text-white">Reach Us</a></li>
+                                <li><a href="#" class="text-base text-gray-400 hover:text-white">Sitemap</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="md:grid md:grid-cols-2 md:gap-8">
+                        <div>
+                            <h3 class="text-lg font-semibold text-white tracking-wider uppercase">Learn</h3>
+                            <ul role="list" class="mt-4 space-y-4">
+                                <li><a href="#" class="text-base text-gray-400 hover:text-white">Learn Newspaper Ad</a></li>
+                                <li><a href="#" class="text-base text-gray-400 hover:text-white">Epapers</a></li>
+                            </ul>
+                        </div>
+                        <div class="mt-12 md:mt-0">
+                            <h3 class="text-lg font-semibold text-white tracking-wider uppercase">Legal</h3>
+                            <ul role="list" class="mt-4 space-y-4">
+                                <li><a href="#" class="text-base text-gray-400 hover:text-white">Privacy Policy</a></li>
+                                <li><a href="#" class="text-base text-gray-400 hover:text-white">Term of Service</a></li>
+                                <li><a href="#" class="text-base text-gray-400 hover:text-white">Terms & Conditions</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="mt-12 border-t border-gray-700 pt-8">
+                <!-- UPDATED: Text changed -->
+                <p class="text-base text-gray-400 xl:text-center">Copyright &copy; namechangeads Media Pvt. Ltd., All Rights Reserved</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- City Modal (transparent popup) -->
+    <div id="city-modal" class="modal-overlay hidden" aria-hidden="true" role="dialog" aria-modal="true">
+        <div class="modal-backdrop" aria-hidden="true"></div>
+        <div class="modal-card" role="document">
+            <div class="modal-header">
+                <div id="city-modal-title" class="modal-title">Select City</div>
+                <div>
+                    <button id="city-modal-close" class="modal-close" aria-label="Close">✕</button>
+                </div>
+            </div>
+            <div id="city-modal-grid" class="modal-city-grid" tabindex="0" aria-live="polite"></div>
+            <div class="modal-proceed">
+                <button id="city-modal-proceed" class="btn-glow hidden">Proceed</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- START: New Design Request Modal -->
+    <div id="design-request-modal" class="modal-overlay hidden" aria-hidden="true" role="dialog" aria-modal="true">
+        <div class="modal-backdrop" aria-hidden="true"></div>
+        <div class="modal-card" role="document">
+            <!-- Modal Header -->
+            <div class="modal-header">
+                <div id="design-modal-title" class="modal-title">Request a Free Design</div>
+                <div>
+                    <button id="design-modal-close" class="modal-close" aria-label="Close">✕</button>
+                </div>
+            </div>
+            <!-- Modal Body (Form) -->
+            <div class="mt-4">
+                <form id="design-form" class="space-y-5">
+                    <div>
+                        <label for="form-name" class="form-label">Full Name</label>
+                        <input type="text" id="form-name" class="form-input" placeholder="Enter your full name" required>
+                    </div>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                        <div>
+                            <label for="form-email" class="form-label">Email Address</label>
+                            <input type="email" id="form-email" class="form-input" placeholder="you@example.com" required>
+                        </div>
+                        <div>
+                            <label for="form-phone" class="form-label">Phone Number</label>
+                            <input type="tel" id="form-phone" class="form-input" placeholder="10-digit mobile number" required>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <label for="form-ad-text" class="form-label">Ad Content</label>
+                        <textarea id="form-ad-text" class="form-textarea" placeholder="Please paste or type your ad text here. (e.g., I, Ramesh Kumar...)" required></textarea>
+                    </div>
+                    
+                    <div class="pt-2">
+                        <button type="submit" class="btn-glow w-full justify-center py-3">
+                            Submit Request
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    <!-- END: New Design Request Modal -->
+
+    <!-- START: New Template Selection Modal -->
+    <div id="template-modal" class="modal-overlay hidden" aria-hidden="true" role="dialog" aria-modal="true">
+        <div class="modal-backdrop" aria-hidden="true"></div>
+        <div class="modal-card" role="document">
+            <!-- Modal Header -->
+            <div class="modal-header">
+                <div id="template-modal-title" class="modal-title">Select a Template</div>
+                <div>
+                    <button id="template-modal-close" class="modal-close" aria-label="Close">✕</button>
+                </div>
+            </div>
+            <!-- Modal Body (Template Grid) -->
+            <div id="template-modal-grid" class="modal-template-grid" tabindex="0" aria-live="polite">
+                <!-- Text Templates -->
+                <!-- UPDATED: Replaced text with images -->
+                <button class="template-preview-card" data-template-type="text">
+                    <img src="https://placehold.co/300x150/F3F4F6/6B7280?text=Text+Layout+1" alt="Text Template 1 Preview" class="w-full h-32 object-cover rounded-md mb-2">
+                    <div class="template-title">Standard Text</div>
+                </button>
+                 <button class="template-preview-card" data-template-type="text">
+                    <img src="https://placehold.co/300x150/F3F4F6/6B7280?text=Text+Layout+2" alt="Text Template 2 Preview" class="w-full h-32 object-cover rounded-md mb-2">
+                    <div class="template-title">Address First</div>
+                </button>
+                 <button class="template-preview-card" data-template-type="text">
+                    <img src="https://placehold.co/300x150/F3F4F6/6B7280?text=Text+Layout+3" alt="Text Template 3 Preview" class="w-full h-32 object-cover rounded-md mb-2">
+                    <div class="template-title">Formal Notice</div>
+                </button>
+
+                <!-- START: Added 10 Text Templates -->
+                <button class="template-preview-card" data-template-type="text">
+                    <img src="https://placehold.co/300x150/F3F4F6/6B7280?text=Text+Layout+4" alt="Text Template 4 Preview" class="w-full h-32 object-cover rounded-md mb-2">
+                    <div class="template-title">Passport Style</div>
+                </button>
+                <button class="template-preview-card" data-template-type="text">
+                    <img src="https://placehold.co/300x150/F3F4F6/6B7280?text=Text+Layout+5" alt="Text Template 5 Preview" class="w-full h-32 object-cover rounded-md mb-2">
+                    <div class="template-title">Minimalist</div>
+                </button>
+                <button class="template-preview-card" data-template-type="text">
+                    <img src="https://placehold.co/300x150/F3F4F6/6B7280?text=Text+Layout+6" alt="Text Template 6 Preview" class="w-full h-32 object-cover rounded-md mb-2">
+                    <div class="template-title">Two Column</div>
+                </button>
+                <button class="template-preview-card" data-template-type="text">
+                    <img src="https://placehold.co/300x150/F3F4F6/6B7280?text=Text+Layout+7" alt="Text Template 7 Preview" class="w-full h-32 object-cover rounded-md mb-2">
+                    <div class="template-title">Old Name First</div>
+                </button>
+                <button class="template-preview-card" data-template-type="text">
+                    <img src="https://placehold.co/300x150/F3F4F6/6B7280?text=Text+Layout+8" alt="Text Template 8 Preview" class="w-full h-32 object-cover rounded-md mb-2">
+                    <div class="template-title">Legal Compact</div>
+                </button>
+                <button class="template-preview-card" data-template-type="text">
+                    <img src="https://placehold.co/300x150/F3F4F6/6B7280?text=Text+Layout+9" alt="Text Template 9 Preview" class="w-full h-32 object-cover rounded-md mb-2">
+                    <div class="template-title">Simple Centered</div>
+                </button>
+                <button class="template-preview-card" data-template-type="text">
+                    <img src="https://placehold.co/300x150/F3F4F6/6B7280?text=Text+Layout+10" alt="Text Template 10 Preview" class="w-full h-32 object-cover rounded-md mb-2">
+                    <div class="template-title">Basic Affidavit</div>
+                </button>
+                 <button class="template-preview-card" data-template-type="text">
+                    <img src="https://placehold.co/300x150/F3F4F6/6B7280?text=Text+Layout+11" alt="Text Template 11 Preview" class="w-full h-32 object-cover rounded-md mb-2">
+                    <div class="template-title">Father Name Focus</div>
+                </button>
+                 <button class="template-preview-card" data-template-type="text">
+                    <img src="https://placehold.co/300x150/F3F4F6/6B7280?text=Text+Layout+12" alt="Text Template 12 Preview" class="w-full h-32 object-cover rounded-md mb-2">
+                    <div class="template-title">Spouse Name Focus</div>
+                </button>
+                 <button class="template-preview-card" data-template-type="text">
+                    <img src="https://placehold.co/300x150/F3F4F6/6B7280?text=Text+Layout+13" alt="Text Template 13 Preview" class="w-full h-32 object-cover rounded-md mb-2">
+                    <div class="template-title">Standard Minor</div>
+                </button>
+                <!-- END: Added 10 Text Templates -->
+
+                <!-- Display Templates -->
+                 <!-- UPDATED: Replaced text with images -->
+                <button class="template-preview-card" data-template-type="display">
+                     <img src="https://placehold.co/300x150/E0E7FF/4F46E5?text=Display+Layout+1" alt="Display Template 1 Preview" class="w-full h-32 object-cover rounded-md mb-2 border-2 border-gray-400">
+                     <div class="template-title">Simple Box</div>
+                </button>
+                <button class="template-preview-card" data-template-type="display">
+                     <img src="https://placehold.co/300x150/E0E7FF/4F46E5?text=Display+Layout+2" alt="Display Template 2 Preview" class="w-full h-32 object-cover rounded-md mb-2 border-2 border-gray-400">
+                     <div class="template-title">Headline Focus</div>
+                </button>
+                 <button class="template-preview-card" data-template-type="display">
+                     <img src="https://placehold.co/300x150/E0E7FF/4F46E5?text=Display+Layout+3" alt="Display Template 3 Preview" class="w-full h-32 object-cover rounded-md mb-2 border-2 border-gray-400">
+                     <div class="template-title">Minor Change Style</div>
+                </button>
+
+                <!-- START: Added 10 Display Templates -->
+                <button class="template-preview-card" data-template-type="display">
+                     <img src="https://placehold.co/300x150/E0E7FF/4F46E5?text=Display+Layout+4" alt="Display Template 4 Preview" class="w-full h-32 object-cover rounded-md mb-2 border-2 border-gray-400">
+                     <div class="template-title">Bold Border</div>
+                </button>
+                <button class="template-preview-card" data-template-type="display">
+                     <img src="https://placehold.co/300x150/E0E7FF/4F46E5?text=Display+Layout+5" alt="Display Template 5 Preview" class="w-full h-32 object-cover rounded-md mb-2 border-2 border-gray-400">
+                     <div class="template-title">Shadow Box</div>
+                </button>
+                <button class="template-preview-card" data-template-type="display">
+                     <img src="https://placehold.co/300x150/E0E7FF/4F46E5?text=Display+Layout+6" alt="Display Template 6 Preview" class="w-full h-32 object-cover rounded-md mb-2 border-2 border-gray-400">
+                     <div class="template-title">Rounded Corner</div>
+                </button>
+                <button class="template-preview-card" data-template-type="display">
+                     <img src="https://placehold.co/300x150/E0E7FF/4F46E5?text=Display+Layout+7" alt="Display Template 7 Preview" class="w-full h-32 object-cover rounded-md mb-2 border-2 border-gray-400">
+                     <div class="template-title">Top Highlight</div>
+                </button>
+                <button class="template-preview-card" data-template-type="display">
+                     <img src="https://placehold.co/300x150/E0E7FF/4F46E5?text=Display+Layout+8" alt="Display Template 8 Preview" class="w-full h-32 object-cover rounded-md mb-2 border-2 border-gray-400">
+                     <div class="template-title">Dotted Border</div>
+                </button>
+                <button class="template-preview-card" data-template-type="display">
+                     <img src="https://placehold.co/300x150/E0E7FF/4F46E5?text=Display+Layout+9" alt="Display Template 9 Preview" class="w-full h-32 object-cover rounded-md mb-2 border-2 border-gray-400">
+                     <div class="template-title">Grayscale Box</div>
+                </button>
+                <button class="template-preview-card" data-template-type="display">
+                     <img src="https://placehold.co/300x150/E0E7FF/4F46E5?text=Display+Layout+10" alt="Display Template 10 Preview" class="w-full h-32 object-cover rounded-md mb-2 border-2 border-gray-400">
+                     <div class="template-title">Thick Frame</div>
+                </button>
+                 <button class="template-preview-card" data-template-type="display">
+                     <img src="https://placehold.co/300x150/E0E7FF/4F46E5?text=Display+Layout+11" alt="Display Template 11 Preview" class="w-full h-32 object-cover rounded-md mb-2 border-2 border-gray-400">
+                     <div class="template-title">Side Bar</div>
+                </button>
+                 <button class="template-preview-card" data-template-type="display">
+                     <img src="https://placehold.co/300x150/E0E7FF/4F46E5?text=Display+Layout+12" alt="Display Template 12 Preview" class="w-full h-32 object-cover rounded-md mb-2 border-2 border-gray-400">
+                     <div class="template-title">Gradient Border</div>
+                </button>
+                 <button class="template-preview-card" data-template-type="display">
+                     <img src="https://placehold.co/300x150/E0E7FF/4F46E5?text=Display+Layout+13" alt="Display Template 13 Preview" class="w-full h-32 object-cover rounded-md mb-2 border-2 border-gray-400">
+                     <div class="template-title">Formal Box</div>
+                </button>
+                <!-- END: Added 10 Display Templates -->
+            </div>
+            <!-- Modal Footer -->
+            <div class="modal-proceed">
+                <button id="template-modal-proceed" class="btn-glow hidden">Proceed with this template</button>
+            </div>
+        </div>
+    </div>
+    <!-- END: New Template Selection Modal -->
+
+    <!-- START: New Contact Modal -->
+    <div id="contact-modal" class="modal-overlay hidden" aria-hidden="true" role="dialog" aria-modal="true">
+        <div class="modal-backdrop" aria-hidden="true"></div>
+        <div class="modal-card" role="document">
+            <!-- Modal Header -->
+            <div class="modal-header">
+                <div id="contact-modal-title" class="modal-title">Contact Us</div>
+                <div>
+                    <button id="contact-modal-close" class="modal-close" aria-label="Close">✕</button>
+                </div>
+            </div>
+            <!-- Modal Body (Form) -->
+            <div class="mt-4">
+                <form id="contact-form" class="space-y-5">
+                    <div>
+                        <label for="contact-name" class="form-label">Full Name</label>
+                        <input type="text" id="contact-name" class="form-input" placeholder="Enter your full name" required>
+                    </div>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                        <div>
+                            <label for="contact-email" class="form-label">Email Address</label>
+                            <input type="email" id="contact-email" class="form-input" placeholder="you@example.com" required>
+                        </div>
+                        <div>
+                            <label for="contact-phone" class="form-label">Phone Number</label>
+                            <input type="tel" id="contact-phone" class="form-input" placeholder="10-digit mobile number">
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <label for="contact-message" class="form-label">Message</label>
+                        <textarea id="contact-message" class="form-textarea" placeholder="How can we help you?" required></textarea>
+                    </div>
+                    
+                    <div class="pt-2">
+                        <button type="submit" class="btn-glow w-full justify-center py-3">
+                            Submit Message
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    <!-- END: New Contact Modal -->
+
+
+    <!-- START: Notification Pop-up -->
+    <div id="notification-popup" class="fixed top-24 right-4 sm:right-6 lg:right-8 z-[100] w-auto max-w-sm p-4 rounded-xl shadow-2xl bg-white border border-gray-100 opacity-0 transition-all duration-500 ease-in-out">
+        <div class="flex items-center">
+            <div id="notification-icon" class="flex-shrink-0">
+                <!-- Icon will be set by JS -->
+            </div>
+            <div class="ml-3">
+                <p id="notification-message" class="text-sm font-medium text-gray-900">Notification message</p>
+            </div>
+            <div class="ml-4 flex-shrink-0">
+                <button id="notification-close" class="inline-flex text-gray-400 hover:text-gray-500">
+                    <span class="sr-only">Close</span>
+                    <ion-icon name="close-outline" class="text-xl"></ion-icon>
+                </button>
+            </div>
+        </div>
+    </div>
+    <!-- END: Notification Pop-up -->
+
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+
+            // --- START: Notification System ---
+            const notificationPopup = document.getElementById('notification-popup');
+            const notificationMessage = document.getElementById('notification-message');
+            const notificationIcon = document.getElementById('notification-icon');
+            const notificationClose = document.getElementById('notification-close');
+            let notificationTimer;
+
+            const iconSuccess = `<div class="notification-icon-success"><ion-icon name="checkmark-outline" class="text-xl"></ion-icon></div>`;
+            const iconError = `<div class="notification-icon-error"><ion-icon name="alert-outline" class="text-xl"></ion-icon></div>`;
+            const iconInfo = `<div class="notification-icon-info"><ion-icon name="information-outline" class="text-xl"></ion-icon></div>`;
+
+            function showNotification(message, type = 'info') {
+                if (notificationTimer) {
+                    clearTimeout(notificationTimer);
+                }
+
+                notificationMessage.textContent = message;
+
+                switch(type) {
+                    case 'success':
+                        notificationIcon.innerHTML = iconSuccess;
+                        break;
+                    case 'error':
+                        notificationIcon.innerHTML = iconError;
+                        break;
+                    case 'info':
+                    default:
+                        notificationIcon.innerHTML = iconInfo;
+                        break;
+                }
+
+                notificationPopup.classList.add('show');
+
+                notificationTimer = setTimeout(() => {
+                    hideNotification();
+                }, 4000); // Hide after 4 seconds
+            }
+
+            function hideNotification() {
+                if (notificationTimer) {
+                    clearTimeout(notificationTimer);
+                }
+                notificationPopup.classList.remove('show');
+            }
+
+            if (notificationClose) {
+                notificationClose.addEventListener('click', hideNotification);
+            }
+            // --- END: Notification System ---
+
+            // --- FIX: Ensure book-now is visible by ADDING in-view, but NOT removing reveal ---
+            const bookNowEl = document.getElementById('book-now');
+            if (bookNowEl) { bookNowEl.classList.add('in-view'); }
+
+            // --- Mobile Menu Logic ---
+            const menuButton = document.getElementById('mobile-menu-button');
+            const mobileMenu = document.getElementById('mobile-menu');
+            if (menuButton) {
+                menuButton.addEventListener('click', () => {
+                    const isExpanded = menuButton.getAttribute('aria-expanded') === 'true';
+                    menuButton.setAttribute('aria-expanded', !isExpanded);
+                    mobileMenu.style.display = isExpanded ? 'none' : 'block';
+                });
+            }
+
+            // --- FAQ Accordion Logic ---
+            const faqQuestions = document.querySelectorAll('.faq-question');
+            faqQuestions.forEach(question => {
+                question.addEventListener('click', () => {
+                    const answer = question.nextElementSibling;
+                    const isOpen = answer.classList.contains('open');
+
+                    // Close other open answers
+                    document.querySelectorAll('.faq-answer.open').forEach(openAnswer => {
+                        openAnswer.classList.remove('open');
+                        if (openAnswer.previousElementSibling) openAnswer.previousElementSibling.classList.remove('open');
+                    });
+
+                    // Toggle
+                    if (!isOpen) {
+                        answer.classList.add('open');
+                        question.classList.add('open');
+                    }
+                });
+            });
+
+            // --- Enable button after location selection ---
+            const locationSelect = document.getElementById('location');
+            const composeBtn = document.getElementById('compose-ad-btn'); // Assuming this ID exists for a later step
+            if (locationSelect && composeBtn) {
+                locationSelect.addEventListener('change', () => {
+                    // Check if composeBtn exists before trying to set disabled property
+                    if (composeBtn) {
+                         composeBtn.disabled = !locationSelect.value;
+                    }
+                });
+             } else if (locationSelect && !composeBtn) {
+                 // console.warn("Location select found, but compose button with ID 'compose-ad-btn' not found. Cannot link enable state.");
+             }
+
+
+            // --- Smooth Scroll for Anchor Links ---
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    if (this.getAttribute('href') === '#') return;
+                    e.preventDefault();
+
+                    // Close mobile menu if open
+                    if (mobileMenu && mobileMenu.style.display === 'block') {
+                         menuButton.setAttribute('aria-expanded', 'false');
+                         mobileMenu.style.display = 'none';
+                    }
+
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        target.scrollIntoView({ behavior: 'smooth' });
+                    }
+                });
+            });
+
+            // --- Scroll reveal (IntersectionObserver) ---
+            const revealElements = document.querySelectorAll('.reveal');
+            if ('IntersectionObserver' in window && revealElements.length) {
+                const io = new IntersectionObserver((entries, obs) => {
+                    entries.forEach((entry) => {
+                         // Use isIntersecting for wider browser support
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('in-view');
+                            obs.unobserve(entry.target);
+                        }
+                    });
+                }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
+
+                revealElements.forEach((el, i) => {
+                    el.style.willChange = 'transform,opacity';
+                    // stagger a little
+                    el.style.transitionDelay = (i * 60) + 'ms';
+                    io.observe(el);
+                });
+            } else {
+                // Fallback: show all
+                revealElements.forEach(el => el.classList.add('in-view'));
+            }
+
+            // --- Card tilt micro-interaction ---
+            document.querySelectorAll('.feature-card').forEach(card => {
+                card.addEventListener('mousemove', (e) => {
+                    const r = card.getBoundingClientRect();
+                    const px = (e.clientX - r.left) / r.width;
+                    const py = (e.clientY - r.top) / r.height;
+                    const rotateY = (px - 0.5) * 10; // -5 to 5
+                    const rotateX = (0.5 - py) * 10;
+                    card.style.transform = `perspective(900px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateZ(6px)`;
+                });
+                card.addEventListener('mouseleave', () => {
+                    card.style.transform = '';
+                });
+            });
+
+            // Make reveal elements focusable for keyboard users
+            document.querySelectorAll('.reveal').forEach(el => {
+                if (!el.hasAttribute('tabindex')) el.setAttribute('tabindex', '-1');
+                el.addEventListener('focus', () => el.classList.add('in-view'));
+            });
+
+            // --- Location picker: states grid + transparent modal for cities ---
+            (function initLocationPicker(){
+                const select = document.getElementById('location');
+                const grid = document.getElementById('states-grid');
+                const search = document.getElementById('loc-search');
+                const modal = document.getElementById('city-modal');
+                const modalGrid = document.getElementById('city-modal-grid');
+                const modalTitle = document.getElementById('city-modal-title');
+                const modalClose = document.getElementById('city-modal-close');
+                const modalProceed = document.getElementById('city-modal-proceed');
+                
+                // START: New Search Results Elements
+                const searchResultsGrid = document.getElementById('search-results-grid');
+                // END: New Search Results Elements
+
+                if (!select || !grid || !modal || !searchResultsGrid) return;
+
+                // Parse optgroups into data structure
+                const data = Array.from(select.querySelectorAll('optgroup')).map(og => ({
+                    state: og.label || 'Other',
+                    cities: Array.from(og.querySelectorAll('option')).map(o=>({text:o.textContent,value:o.value})).filter(c=>c.value)
+                })).filter(d=>d.cities.length);
+
+                // START: Create flat city list for searching
+                const allCities = data.flatMap(state => 
+                    state.cities.map(city => ({ 
+                        ...city, 
+                        stateName: state.state 
+                    }))
+                );
+                // END: Create flat city list
+
+                // Create a state tile (button-like)
+                function createStateTile(obj){
+                    const tile = document.createElement('button');
+                    tile.type = 'button';
+                    tile.className = 'state-tile reveal';
+                    tile.setAttribute('aria-label', `Choose ${obj.state}`);
+
+                    const name = document.createElement('div'); name.className='state-name'; name.textContent = obj.state;
+                    const count = document.createElement('div'); count.className='state-count'; count.textContent = `${obj.cities.length} cities`;
+
+                    tile.appendChild(name); tile.appendChild(count);
+
+                    tile.addEventListener('click', ()=>openCityModal(obj));
+                    return tile;
+                }
+
+                // Render states grid
+                function renderStates(items){
+                    grid.innerHTML = '';
+                    if (!items.length) {
+                        grid.innerHTML = '<p class="text-sm text-gray-500">No states found.</p>';
+                        return;
+                    }
+                    items.forEach(s => grid.appendChild(createStateTile(s)));
+                     // Manually trigger reveal for newly added state tiles if needed
+                     const newTiles = grid.querySelectorAll('.state-tile.reveal:not(.in-view)');
+                     if (newTiles.length > 0 && 'IntersectionObserver' in window) {
+                         // Re-use existing observer if possible, or create a temporary one
+                     } else {
+                         newTiles.forEach(tile => tile.classList.add('in-view'));
+                     }
+                }
+
+                // START: Render City Search Results
+                function renderCitySearchResults(matches) {
+                    searchResultsGrid.innerHTML = '';
+                    if (!matches.length) {
+                        searchResultsGrid.innerHTML = '<p class="text-sm text-gray-500 p-3">No cities found.</p>';
+                        return;
+                    }
+
+                    matches.forEach(city => {
+                        const card = document.createElement('div');
+                        card.className = 'city-result-card';
+                        
+                        const info = document.createElement('div');
+                        info.className = 'city-result-info';
+                        info.innerHTML = `
+                            <div class="city-name">${city.text}</div>
+                            <div class="state-name">${city.stateName}</div>
+                        `;
+                        
+                        const button = document.createElement('button');
+                        button.type = 'button';
+                        button.className = 'city-result-proceed-btn';
+                        button.textContent = 'Proceed';
+                        button.dataset.value = city.value;
+                        
+                        card.appendChild(info);
+                        card.appendChild(button);
+                        searchResultsGrid.appendChild(card);
+                    });
+                }
+                // END: Render City Search Results
+
+                // START: Add event listener for city search results
+                searchResultsGrid.addEventListener('click', (e) => {
+                    const button = e.target.closest('.city-result-proceed-btn');
+                    if (!button) return;
+                    
+                    const value = button.dataset.value;
+                    if (value) {
+                        // 1. Set native select
+                        select.value = value;
+                        select.dispatchEvent(new Event('change'));
+                        
+                        // 2. Clear search and hide results
+                        search.value = '';
+                        searchResultsGrid.classList.remove('visible');
+                        grid.style.display = 'grid'; // Show states grid
+                        
+                        // 3. Scroll to next section
+                        const templateSection = document.getElementById('template-section');
+                        if (templateSection) {
+                            templateSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                        }
+                        showNotification("Location selected! Please choose a template below.", 'success');
+                    }
+                });
+                // END: Add event listener
+
+                // Open transparent modal listing cities
+                function openCityModal(stateObj){
+                    let focusedElementBeforeModal = document.activeElement; // Store focus
+                    modalTitle.textContent = stateObj.state;
+                    modalGrid.innerHTML = '';
+                    stateObj.cities.forEach(c => {
+                        const b = document.createElement('button'); b.type='button'; b.className='city-btn'; b.textContent = c.text; b.dataset.value = c.value;
+                        b.addEventListener('click', ()=>{
+                            // mark active
+                            modalGrid.querySelectorAll('.city-btn').forEach(x=>x.classList.remove('active'));
+                            b.classList.add('active');
+                            // sync native select
+                            select.value = c.value;
+                            select.dispatchEvent(new Event('change')); // Trigger change event
+                            // show proceed button inside modal (use .hidden class)
+                            if(modalProceed) modalProceed.classList.remove('hidden');
+                        });
+                        modalGrid.appendChild(b);
+                    });
+
+                    modal.classList.remove('hidden');
+                    modal.setAttribute('aria-hidden','false');
+                    // focus first city for keyboard users
+                    setTimeout(()=>{ const first = modalGrid.querySelector('.city-btn'); if(first) first.focus(); },60);
+                }
+
+                // Close modal
+                function closeModal(returnFocusTo){ // Added parameter to control focus return
+                    modal.classList.add('hidden');
+                    modal.setAttribute('aria-hidden','true');
+                    // hide proceed inside modal for next open
+                    if(modalProceed) modalProceed.classList.add('hidden');
+                    // Return focus to the element that opened the modal or a default
+                    const focusTarget = returnFocusTo || grid.querySelector('.state-tile');
+                    if (focusTarget) focusTarget.focus();
+                }
+
+                // Wire modal close buttons
+                if(modalClose) modalClose.addEventListener('click', () => closeModal(document.getElementById('loc-search'))); // Return focus to search on close button
+                // Close on backdrop click
+                modal.addEventListener('click', (e)=>{ if(e.target===modal || (e.target && e.target.classList && e.target.classList.contains('modal-backdrop'))) closeModal(document.getElementById('loc-search')); }); // Return focus to search
+                // Close on ESC
+                document.addEventListener('keydown', (e)=>{ if(e.key==='Escape' && !modal.classList.contains('hidden')) closeModal(document.getElementById('loc-search')); }); // Return focus to search
+
+                 if(modalProceed){
+                    modalProceed.addEventListener('click', ()=>{
+                         closeModal(document.getElementById('loc-search')); // Return focus to search after proceeding
+                         // Optionally scroll to the next section
+                         const templateSection = document.getElementById('template-section');
+                         if (templateSection) {
+                              templateSection.scrollIntoView({ behavior: 'smooth'});
+                         }
+                         showNotification("Location selected! Please choose a template below.", 'success');
+                    });
+                }
+
+                    // Initial render
+                    renderStates(data);
+
+                    // START: UPDATED Search Logic
+                if (search) {
+                    search.addEventListener('input', ()=>{
+                        const q = search.value.trim().toLowerCase();
+
+                        if (q.length < 2) {
+                            // If query is short, just filter states
+                            searchResultsGrid.classList.remove('visible');
+                            grid.style.display = 'grid';
+                            const filteredStates = data.filter(s => s.state.toLowerCase().includes(q));
+                            renderStates(filteredStates);
+                            return;
+                        }
+
+                        // If query is long enough, search cities first
+                        const cityMatches = allCities.filter(c => c.text.toLowerCase().includes(q));
+                        
+                        if (cityMatches.length > 0) {
+                            // Found city matches: show city results, hide states
+                            grid.style.display = 'none';
+                            searchResultsGrid.classList.add('visible');
+                            renderCitySearchResults(cityMatches);
+                        } else {
+                            // No city matches: filter and show states
+                            searchResultsGrid.classList.remove('visible');
+                            grid.style.display = 'grid';
+                            const filteredStates = data.filter(s => s.state.toLowerCase().includes(q));
+                            renderStates(filteredStates);
+                        }
+                    });
+                }
+                // END: UPDATED Search Logic
+
+                // Keep native select change in sync (highlight city if modal open)
+                select.addEventListener('change', ()=>{
+                    const v = select.value;
+                    if(modalGrid) modalGrid.querySelectorAll('.city-btn').forEach(b=>b.classList.toggle('active', b.dataset.value===v));
+                });
+
+                 // Back button inside city panel (if used - currently modal is used)
+                 const cityBackBtn = document.getElementById('city-back');
+                 const cityPanel = document.getElementById('city-panel');
+                 if (cityBackBtn && cityPanel && grid) {
+                     cityBackBtn.addEventListener('click', () => {
+                         cityPanel.classList.add('hidden');
+                         cityPanel.setAttribute('aria-hidden', 'true');
+                         grid.style.display = 'grid'; // Use display grid
+                         grid.setAttribute('aria-hidden', 'false');
+                         search.focus(); // Focus search when going back
+                     });
+                 }
+
+
+            })();
+
+            // START: New Design Request Modal Logic
+            (function initDesignRequestModal() {
+                const requestBtn = document.getElementById('request-design-btn');
+                const designModal = document.getElementById('design-request-modal');
+                const designModalClose = document.getElementById('design-modal-close');
+                const designForm = document.getElementById('design-form');
+
+                if (!requestBtn || !designModal || !designModalClose || !designForm) {
+                    // console.warn('Design request modal elements not found.');
+                    return;
+                }
+                
+                let focusedElementBeforeModal;
+
+                const openModal = () => {
+                    focusedElementBeforeModal = document.activeElement;
+                    designModal.classList.remove('hidden');
+                    designModal.setAttribute('aria-hidden', 'false');
+                    // Focus the first input
+                    const firstInput = designModal.querySelector('input');
+                    if(firstInput) setTimeout(() => firstInput.focus(), 50); // Delay focus slightly for transition
+                };
+
+                const closeModal = () => {
+                    designModal.classList.add('hidden');
+                    designModal.setAttribute('aria-hidden', 'true');
+                    // Return focus to the button that opened it
+                    if(focusedElementBeforeModal) focusedElementBeforeModal.focus();
+                };
+
+                // Open modal
+                requestBtn.addEventListener('click', openModal);
+
+                // Close modal
+                designModalClose.addEventListener('click', closeModal);
+
+                // Close on backdrop click
+                designModal.addEventListener('click', (e) => {
+                     // Check if the click is directly on the overlay or backdrop
+                    if (e.target === designModal || e.target.classList.contains('modal-backdrop')) {
+                        closeModal();
+                    }
+                });
+
+                // Close on ESC
+                document.addEventListener('keydown', (e) => {
+                    if (e.key === 'Escape' && !designModal.classList.contains('hidden')) {
+                        closeModal();
+                    }
+                });
+
+                // Handle form submission
+                designForm.addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    // Basic validation example (can be enhanced)
+                    const name = document.getElementById('form-name').value;
+                    const email = document.getElementById('form-email').value;
+                    const phone = document.getElementById('form-phone').value;
+                    const adText = document.getElementById('form-ad-text').value;
+
+                    if (name && email && phone && adText) {
+                        console.log('Form submitted (simulation):', { name, email, phone, adText });
+                        // Here you would normally send the data via fetch/AJAX
+                         // alert('Design request submitted successfully! (Simulation)'); // Use a custom message box in production
+                        showNotification("Design request submitted successfully!", 'success');
+                        closeModal();
+                        designForm.reset(); // Clear the form
+                    } else {
+                         // alert('Please fill out all fields.'); // Use a custom message box in production
+                         showNotification("Please fill out all required fields.", 'error');
+                    }
+                });
+
+            })();
+            // END: New Design Request Modal Logic
+
+            // START: New Template Selection Modal Logic
+            (function initTemplateModal() {
+                const selectTextBtn = document.getElementById('select-text-btn');
+                const selectDisplayBtn = document.getElementById('select-display-btn');
+                const templateModal = document.getElementById('template-modal');
+                const templateModalClose = document.getElementById('template-modal-close');
+                const templateModalTitle = document.getElementById('template-modal-title');
+                const templateModalGrid = document.getElementById('template-modal-grid');
+                const templateModalProceed = document.getElementById('template-modal-proceed');
+                
+                if (!templateModal || !selectTextBtn || !selectDisplayBtn || !templateModalClose || !templateModalTitle || !templateModalGrid || !templateModalProceed) {
+                    // console.warn('Template modal elements not found.');
+                    return;
+                }
+                
+                let focusedElementBeforeModal;
+                let currentTemplateType = null; // Track which button opened the modal
+
+                const openModal = (type) => {
+                    focusedElementBeforeModal = document.activeElement;
+                    currentTemplateType = type; // Store the type
+                    
+                    // 1. Set Title
+                    templateModalTitle.textContent = (type === 'text') ? 'Select a Text Template' : 'Select a Display Template';
+                    
+                    // 2. Filter Templates
+                    const allTemplates = templateModalGrid.querySelectorAll('.template-preview-card');
+                    let firstVisibleTemplate = null;
+                    allTemplates.forEach(card => {
+                        if (card.dataset.templateType === type) {
+                            card.style.display = 'block';
+                            if (!firstVisibleTemplate) firstVisibleTemplate = card; // Find first visible
+                        } else {
+                            card.style.display = 'none';
+                        }
+                    });
+                    
+                    // 3. Reset state
+                    allTemplates.forEach(card => card.classList.remove('active'));
+                    templateModalProceed.classList.add('hidden');
+                    
+                    // 4. Show modal
+                    templateModal.classList.remove('hidden');
+                    templateModal.setAttribute('aria-hidden', 'false');
+                    // Focus the first visible template card for accessibility
+                    if (firstVisibleTemplate) setTimeout(() => firstVisibleTemplate.focus(), 50);
+                    else templateModalGrid.focus(); // Fallback focus
+                };
+
+                const closeModal = () => {
+                    templateModal.classList.add('hidden');
+                    templateModal.setAttribute('aria-hidden', 'true');
+                    if(focusedElementBeforeModal) focusedElementBeforeModal.focus();
+                };
+
+                // Open modal triggers
+                selectTextBtn.addEventListener('click', () => openModal('text'));
+                selectDisplayBtn.addEventListener('click', () => openModal('display'));
+
+                // Close modal triggers
+                templateModalClose.addEventListener('click', closeModal);
+                templateModal.addEventListener('click', (e) => {
+                     // Check if the click is directly on the overlay or backdrop
+                    if (e.target === templateModal || e.target.classList.contains('modal-backdrop')) {
+                        closeModal();
+                    }
+                });
+                document.addEventListener('keydown', (e) => {
+                    if (e.key === 'Escape' && !templateModal.classList.contains('hidden')) {
+                        closeModal();
+                    }
+                });
+                
+                // Template selection logic
+                templateModalGrid.addEventListener('click', (e) => {
+                    const clickedCard = e.target.closest('.template-preview-card');
+                    if (!clickedCard || clickedCard.style.display === 'none') return; // Ignore clicks if not visible
+                    
+                    // Remove active from all visible templates of the current type
+                    templateModalGrid.querySelectorAll(`.template-preview-card[data-template-type="${currentTemplateType}"]`).forEach(card => card.classList.remove('active'));
+                    
+                    // Add active to clicked
+                    clickedCard.classList.add('active');
+                    
+                    // Show proceed button
+                    templateModalProceed.classList.remove('hidden');
+                });
+                
+                // Proceed button logic
+                templateModalProceed.addEventListener('click', () => {
+                    const selected = templateModalGrid.querySelector('.template-preview-card.active');
+                    if (selected) {
+                        const templateIdentifier = selected.querySelector('img')?.alt || `Template ${Array.from(selected.parentNode.children).indexOf(selected) + 1}`;
+                        console.log(`Proceeding with ${currentTemplateType} template:`, templateIdentifier);
+                         // alert(`Selected template: ${templateIdentifier}. Next step would load the editor.`); // Replace with actual navigation/logic
+                         showNotification(`Template '${templateIdentifier}' selected! Proceeding to editor.`, 'success');
+                    }
+                    closeModal();
+                    // In a real app, you'd navigate to an editor page or update the UI
+                    // e.g., window.location.href = `/editor?template=${selected.dataset.templateId}&type=${currentTemplateType}`;
+                });
+
+            })();
+            // END: New Template Selection Modal Logic
+
+            // START: New Contact Modal Logic
+            (function initContactModal() {
+                const contactNavBtn = document.getElementById('contact-nav-btn');
+                const contactMobileBtn = document.getElementById('contact-mobile-btn');
+                const contactModal = document.getElementById('contact-modal');
+                const contactModalClose = document.getElementById('contact-modal-close');
+                const contactForm = document.getElementById('contact-form');
+                
+                if (!contactModal || !contactNavBtn || !contactMobileBtn || !contactModalClose || !contactForm) {
+                    // console.warn('Contact modal elements not found.');
+                    return;
+                }
+                
+                let focusedElementBeforeModal;
+
+                const openModal = (e) => {
+                    focusedElementBeforeModal = e.currentTarget; // Store the button that was clicked
+                    contactModal.classList.remove('hidden');
+                    contactModal.setAttribute('aria-hidden', 'false');
+                    
+                    // Close mobile menu if it's open
+                    if (mobileMenu && mobileMenu.style.display === 'block') {
+                         menuButton.setAttribute('aria-expanded', 'false');
+                         mobileMenu.style.display = 'none';
+                    }
+
+                    const firstInput = contactModal.querySelector('input');
+                    if(firstInput) setTimeout(() => firstInput.focus(), 50);
+                };
+
+                const closeModal = () => {
+                    contactModal.classList.add('hidden');
+                    contactModal.setAttribute('aria-hidden', 'true');
+                    if(focusedElementBeforeModal) focusedElementBeforeModal.focus();
+                };
+
+                contactNavBtn.addEventListener('click', openModal);
+                contactMobileBtn.addEventListener('click', openModal);
+                contactModalClose.addEventListener('click', closeModal);
+
+                contactModal.addEventListener('click', (e) => {
+                    if (e.target === contactModal || e.target.classList.contains('modal-backdrop')) {
+                        closeModal();
+                    }
+                });
+
+                document.addEventListener('keydown', (e) => {
+                    if (e.key === 'Escape' && !contactModal.classList.contains('hidden')) {
+                        closeModal();
+                    }
+                });
+
+                contactForm.addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    const name = document.getElementById('contact-name').value;
+                    const email = document.getElementById('contact-email').value;
+                    const message = document.getElementById('contact-message').value;
+
+                    if (name && email && message) {
+                        console.log('Contact form submitted (simulation):', { name, email, message });
+                        // alert('Message sent successfully! (Simulation)');
+                        showNotification("Message sent successfully! We'll be in touch.", 'success');
+                        closeModal();
+                        contactForm.reset();
+                    } else {
+                        // alert('Please fill out all required fields.');
+                        showNotification("Please fill out all required fields.", 'error');
+                    }
+                });
+
+            })();
+            // END: New Contact Modal Logic
+
+
+            // Fallback: Ensure all reveal elements are shown in case IntersectionObserver fails to fire
+            // (This runs on window load so that everything is available and fixes sections that remain hidden)
+            window.addEventListener('load', () => {
+                try {
+                    document.querySelectorAll('.reveal').forEach(el => {
+                        if (!el.classList.contains('in-view')) el.classList.add('in-view');
+                    });
+                } catch (e) {
+                    // silent fail — don't block page
+                    // console.warn('reveal fallback error', e);
+                }
+            });
+
+        });
+    </script>
+
+</body>
+</html>
+
